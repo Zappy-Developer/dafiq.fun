@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dafiq.Me</title>
+
+<link href="https://db.onlinewebfonts.com/c/33024f503b98e8c48e99476ac919ddd3?family=Sophisto+OT+W01+DGauge" rel="stylesheet">
+ <link rel="icon" href="favicon.png" type="image/x-icon">
+<!-- 🎵 Background Music Player -->
+<div class="music-player">
+  <button id="playPause">▶</button>
+
+  <div class="music-controls">
+    <span>Music</span>
+    <input type="range" id="volume" min="0" max="1" step="0.01" value="0.15">
+  </div>
+
+  <!-- 🔽 PUT YOUR MUSIC FILE NAME BELOW -->
+  <!-- Example: src="music/lofi.mp3" -->
+  <audio id="bgMusic" loop>
+    <source src="lofi.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  margin:0; min-height:100vh; overflow-x:hidden;
+  font-family: sans-serif;
+  background: linear-gradient(to bottom, #1081cd 0%, #2266ae 50%, #0c87a6 100%); }
+
+
+/* ❄️ Snow canvas */
+#snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* 🖱 Cursor trail */
+.trail {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.25);
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.jWuhMA {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.text {
+  font-size: 24px;
+  max-width: 775px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6em;
+}
+
+.smalltext {
+  font-family: "Sophisto OT W01 DGauge";
+}
+
+@font-face {
+  font-family: "Sophisto OT W01 DGauge";
+  src: url("https://db.onlinewebfonts.com/t/33024f503b98e8c48e99476ac919ddd3.woff2") format("woff2");
+}
+
+/* ✍️ Article section */
+.article-container {
+  max-width: 900px;
+  margin: 70px auto;
+  padding: 40px;
+  background: orange;
+  border-radius: 20px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.06);
+  font-family: "Sophisto OT W01 DGauge";
+}
+
+.article-container h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.article-container p {
+  font-size: 20px;
+  line-height: 1.8em;
+  color: #333;
+}
+
+/* Achievements */
+.achievement-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 35px;
+  margin-top: 50px;
+}
+
+.achievement-card {
+  width: 300px;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: left;
+  font-family: "Sophisto OT W01 DGauge";
+  background: #fff;
+  color: #222;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.achievement-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.12);
+}
+
+.achievement-card h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.achievement-card p {
+  font-size: 16px;
+  line-height: 1.6em;
+}
+
+.bronze {
+  background: linear-gradient(135deg, #f8f5f2, #e3c8a8);
+  border-color: #b48a64;
+}
+
+.silver {
+  background: linear-gradient(135deg, #f9f9f9, #dcdcdc);
+  border-color: #b0b0b0;
+}
+
+.gold {
+  background: linear-gradient(135deg, #fffbea, #ffe082);
+  border-color: #e0b000;
+}
+
+.back-btn {
+  background-color: #222;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background-color: #555;
+  transform: scale(1.05);
+}
+
+/* 🎵 Music Player UI */
+.music-player {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: orange;
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  font-family: "Sophisto OT W01 DGauge";
+  z-index: 10001;
+}
+
+.music-player button {
+  border: none;
+  background: #222;
+  color: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.music-player button:hover {
+  background: #444;
+  transform: scale(1.08);
+}
+
+.music-controls {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.music-controls input[type="range"] {
+  width: 90px;
+}
+
+/* ----------------- DAY/NIGHT THEME ----------------- */
+
+/* Default (Day) */
+body {
+  background: linear-gradient(to bottom, #1081cd 0%, #2266ae 50%, #0c87a6 100%);
+  transition: background 1.2s ease, color 0.6s ease;
+}
+
+/* Snow */
+.snow {
+  opacity: 1;
+  filter: drop-shadow(0 0 2px white);
+  transition: opacity 1s ease, filter 1s ease;
+}
+
+/* Clouds */
+.cloud {
+  opacity: 0.2;
+  filter: none;
+  transition: opacity 1s ease, filter 1s ease;
+}
+
+/* Stars hidden during day */
+.stars {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+/* ----------------- NIGHT MODE ----------------- */
+body.night {
+  background: linear-gradient(to bottom, #0b1a33 0%, #08162b 50%, #050d1a 100%);
+}
+
+/* Snow slightly dimmer at night */
+body.night .snow {
+  opacity: 0.6;
+  filter: drop-shadow(0 0 3px white);
+}
+
+/* Clouds dim and blurred at night */
+body.night .cloud {
+  opacity: 0.12;
+  filter: blur(2px);
+}
+
+/* Stars visible at night */
+body.night .stars {
+  opacity: 0.6;
+}
+
+/* Small text default color (day) */
+.smalltext {
+  transition: color 0.6s ease;
+}
+
+/* Night mode: make small-text white */
+body.night .smalltext {
+  color: white;
+}
+.clouds-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 400;
+}
+
+/* individual cloud */
+.cloud {
+  position: absolute;
+  background: url('cloud.png') no-repeat;
+  background-size: contain;
+  width: 200px;
+  height: 100px;
+  opacity: 0.2;
+  transition: opacity 1s ease, filter 1s ease;
+}
+
+/* Day mode: brighter clouds */
+body:not(.night) .cloud {
+  opacity: 0.2;
+  filter: blur(0px);
+}
+
+/* Night mode: dimmer clouds */
+body.night .cloud {
+  opacity: 0.12;
+  filter: blur(2px);
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="clouds-container"></div>
+
+<canvas id="snow"></canvas>
+<!-- WINTER THEME LAYERS -->
+<div class="clouds-container"></div>
+<div class="snow"></div>
+<div class="stars"></div>
+
+<!-- NIGHT MODE TOGGLE -->
+<div id="modeToggle" style="position:fixed; top:10px; right:10px; z-index:1000; cursor:pointer; background: rgba(255,255,255,0.9); padding:8px 12px; border-radius:10px; font-weight:bold;">
+  🌙 Night Mode
+</div>
+
+<center>
+  <img src="mypic.jpg" class="jWuhMA">
+  <br><br>
+  <h1 class="smalltext">
+    Hi, I am Dafiq!
+    I'm a developer with a passion for creative coding.<br>
+    I love pushing the limits of the web and creating fun digital experiences.
+  </h1>
+</center>
+
+<!-- ✍️ Article (type here) -->
+<div class="article-container">
+  <h1>Who am I?</h1>
+  <p>
+    I’m Dafiq, a developer who loves building things that feel fun, simple, and meaningful. I started experimenting with computers out of curiosity, and that curiosity slowly turned into creating games, websites, apps, and designs. I enjoy pushing the limits of what I know, breaking things, fixing them, and learning from every mistake along the way.
+
+I’ve worked with Scratch, Python, web technologies, and design tools like Canva, always focusing on clarity and user experience. For me, coding isn’t just about making something work — it’s about making it understandable and enjoyable. I believe creativity and logic go hand in hand, and the web is my playground to explore both.
+  </p>
+</div>
+
+<center><h1 class="smalltext">🏆 Achievements</h1></center>
+
+<div class="achievement-container">
+
+<div class="achievement-card gold">
+<h2>🥇 Won Scratch Game Competiton</h2>
+<p>I won the scratch game competition in AravaliTeq 2.0 at Aravali International School</p>
+</div>
+
+<div class="achievement-card silver">
+<h2>🥈 Studied the Alogorithm</h2>
+<p>I explored the Youtube and Social Media Alogorithm for 1-2 years</p>
+</div>
+
+<div class="achievement-card bronze">
+<h2>🥉 I am part of the computer lab team in Bhavan Vidyalaya Panchkula</h2>
+<p>I explore and test the limits of computers with the computer lab team</p>
+</div>
+
+<div class="achievement-card gold">
+<h2>🥇 Won another scratch competition</h2>
+<p>I won another scratch competition</p>
+</div>
+
+<div class="achievement-card silver">
+<h2>🥈 Represented School in 3+ Computer Competitons</h2>
+<p>Because what matters is participation</p>
+</div>
+
+<div class="achievement-card bronze">
+<h2>🥉 I develop apps</h2>
+<p>Computers are to make work easier, not increase our work. Minimilastic. Simple. Understandable UI</p>
+</div>
+
+<div class="achievement-card gold">
+<h2>🥇 Making Designs</h2>
+<p>I am a professional at making designs in canva and making them pop out!</p>
+</div>
+
+<div class="achievement-card silver">
+<h2>🥈 15+ Scratch Games 5+ Years of Experience</h2>
+<p>Learn from your failures That' what I did throughout my journey</p>
+</div>
+
+<div class="achievement-card bronze">
+<h2>🥉 I make programs on Python</h2>
+<p>I have made more than 5+ programs on Python</p>
+</div>
+
+<div class="achievement-card gold">
+<h2>🥇 Coding Websites</h2>
+<p>5+ Websites Made with 3+ years of experience</p>
+</div>
+
+<div class="achievement-card silver">
+<h2>🥈 UI Design Specialist</h2>ed
+<p>I design user-friendly UI</p>
+</div>
+
+</div>
+
+<center style="margin:60px;">
+<button class="back-btn" onclick="window.location.href='DafiqFun.html'">
+← Go Back to Base Camp
+</button>
+</center>
+
+
+<script>
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let flakes = Array.from({length:150},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*3+1,
+  d:Math.random()*1+0.5
+}));
+
+function snow(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  flakes.forEach(f=>{
+    ctx.beginPath();
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    ctx.fill();
+    f.y+=f.d;
+    if(f.y>canvas.height){ f.y=0; f.x=Math.random()*canvas.width; }
+  });
+  requestAnimationFrame(snow);
+}
+snow();
+</script>
+
+<!-- 🖱 Cursor trail JS -->
+<script>
+document.addEventListener("mousemove", e => {
+  const dot = document.createElement("div");
+  dot.className = "trail";
+  dot.style.left = e.clientX + "px";
+  dot.style.top = e.clientY + "px";
+  document.body.appendChild(dot);
+  setTimeout(() => dot.remove(), 300);
+});
+
+const music = document.getElementById("bgMusic");
+const playBtn = document.getElementById("playPause");
+const volume = document.getElementById("volume");
+
+volume.addEventListener("input", () => {
+  music.volume = volume.value;
+});
+
+playBtn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    playBtn.textContent = "⏸";
+  } else {
+    music.pause();
+    playBtn.textContent = "▶";
+  }
+});
+
+// ===== WINTER THEME DAY/NIGHT MODE =====
+const modeToggle = document.getElementById('modeToggle');
+const body = document.body;
+
+// Apply saved mode from previous visits
+if(localStorage.getItem('winterMode') === 'night') {
+  body.classList.add('night');
+  modeToggle.textContent = '☀️ Day Mode';
+} else {
+  modeToggle.textContent = '🌙 Night Mode';
+}
+
+// Toggle mode on click
+modeToggle.addEventListener('click', () => {
+  body.classList.toggle('night');
+  if(body.classList.contains('night')) {
+    modeToggle.textContent = '☀️ Day Mode';
+    localStorage.setItem('winterMode', 'night');
+  } else {
+    modeToggle.textContent = '🌙 Night Mode';
+    localStorage.setItem('winterMode', 'day');
+  }
+});
+
+// ===== CLOUDS CREATION AND ANIMATION =====
+const cloudsContainer = document.querySelector(".clouds-container");
+const cloudCount = 8; // number of clouds
+
+for (let i = 0; i < cloudCount; i++) {
+  const cloud = document.createElement("div");
+  cloud.className = "cloud";
+
+  // random scale for size
+  const scale = 0.6 + Math.random() * 0.8;
+  cloud.style.width = 200 * scale + "px";
+  cloud.style.height = 100 * scale + "px";
+
+  // random initial position
+  cloud.dataset.x = Math.random() * window.innerWidth;
+  cloud.dataset.y = Math.random() * window.innerHeight * 0.6;
+  cloud.dataset.speed = 0.15 + Math.random() * 0.25;
+
+  cloud.style.transform = `translate(${cloud.dataset.x}px, ${cloud.dataset.y}px)`;
+  cloudsContainer.appendChild(cloud);
+}
+
+const clouds = document.querySelectorAll(".cloud");
+
+function animateClouds() {
+  clouds.forEach(cloud => {
+    let x = parseFloat(cloud.dataset.x);
+    let y = parseFloat(cloud.dataset.y);
+    const speed = parseFloat(cloud.dataset.speed);
+
+    // move cloud horizontally and a little vertical wobble
+    x += speed;
+    y += Math.sin(x / 200) * 0.05;
+
+    // wrap around screen
+    if (x > window.innerWidth + 200) {
+      x = -200;
+      y = Math.random() * window.innerHeight * 0.6;
+    }
+
+    cloud.dataset.x = x;
+    cloud.dataset.y = y;
+    cloud.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  requestAnimationFrame(animateClouds);
+}
+
+animateClouds();
+
+</script>
+
+</body>
+</html>
+

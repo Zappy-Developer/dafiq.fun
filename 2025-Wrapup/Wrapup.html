@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>2025 Wrapup!</title>
+<link rel="icon" type="image/png" href="2025 Wrap-up (2) - Copy">
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  /* COMPACT SECTIONS (for grouped stats like Class 6 results) */
+section.compact {
+  min-height: 35vh;     /* 🔥 much tighter */
+  padding: 6px;
+}
+
+section.compact .content {
+  margin-top: -10px;
+}
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+
+  .music-player {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: orange;
+  backdrop-filter: blur(8px);
+  padding: 10px 14px;
+  border-radius: 30px;
+  z-index: 999;
+}
+
+.music-player button {
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.music-player input[type="range"] {
+  width: 80px;
+  cursor: pointer;
+}
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+  }
+
+  section {
+    min-height: 55vh;                 /* 🔽 tighter */
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;                    /* 🔽 tighter */
+  }
+
+  .content {
+    max-width: 900px;
+    margin-top: -30px;                /* 🔥 pulls content up */
+    opacity: 0;
+    transform: scale(0.98);
+    filter: blur(5px);
+    transition: all 0.45s ease;
+  }
+
+  section.active .content {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+
+  /* ICON */
+  .icon {
+    font-size: 46px;
+    margin-bottom: 4px;               /* 🔽 tighter */
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* LOGO */
+  .logo img {
+    width: 500px;                     /* 🔥 controlled logo size */
+    max-width: 90%;
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    font-size: 34px;
+    opacity: 0.6;
+  }
+
+  /* STATS */
+  .number {
+    font-size: 130px;                 /* slightly reduced */
+    font-weight: 800;
+    line-height: 0.9;
+    margin-top: 4px;
+  }
+
+  .label {
+    margin-top: 6px;
+    font-size: 32px;
+    opacity: 0.75;
+  }
+
+  .details {
+    margin-top: 8px;
+    font-size: 26px;
+    opacity: 0.55;
+    line-height: 1.5;
+  }
+
+  footer {
+    font-size: 26px;
+    opacity: 0.6;
+    line-height: 1.5;
+  }
+
+
+  /* First screen should appear instantly */
+section.no-fog .content {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* ROUNDED IMAGES — ONLY where applied */
+.icon.rounded img {
+  width: 90px;
+  height: auto;
+  border-radius: 14px;     /* smooth corners */
+  object-fit: cover;
+}
+
+
+.newsletter-tagline, .upcoming-btn {
+  background: orange;
+  border:1px solid black;
+  border-radius:10px;
+  cursor:pointer;
+
+  display: inline-flex;      /* ← THIS FIXES THE LENGTH */
+  align-items:center;
+  justify-content:center;
+
+  font-size:17px;
+  padding:8px 12px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+
+    .newsletter-tagline:hover, .upcoming-btn:hover { transform: scale(1.05); box-shadow:0 6px 14px rgba(0,0,0,0.15); }
+
+</style>
+
+</head>
+
+<body>
+  <!-- LOGO -->
+  <section class="no-fog">
+    <div class="content">
+      <div class="logo"><img src="2025 Wrap-up.png"></div>
+      <div class="subtitle">
+        A lot has happened in the 365 days of 2025. <br> Personal Wrapup-
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRATCH -->
+  <section>
+    <div class="content">
+      <div class="icon"><img src="game.png"></div>
+      <div class="number" data-target="3" data-suffix="%">3</div>
+      <div class="label">Scratch games built</div>
+      <div class="details">
+        Chernobyl Game · Chai Rush · Recycle Rush
+      </div>
+    </div>
+  </section>
+  <!-- WEBSITES -->
+  <section>
+    <div class="content">
+      <div class="icon"><img src="website.png"></div>
+      <div class="number" data-target="2" data-suffix="%">2</div>
+      <div class="label">websites launched</div>
+      <div class="details">
+        Dafiq.fun · Techar.in
+      </div>
+    </div>
+  </section>
+
+  <!-- PYTHON -->
+  <section>
+    <div class="content">
+      <div class="icon"><img src="python.png"></div>
+      <div class="number" data-target="4" data-suffix="%">4</div>
+      <div class="label">Python programs written</div>
+      <div class="details">
+        Result Maker · Food Simulator · Authentication · Website Access
+      </div>
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <section>
+    <div class="content">
+      <div class="icon"><img src="app.gif"></div>
+      <div class="number" data-target="3" data-suffix="%">3</div>
+      <div class="label">app prototypes designed</div>
+      <div class="details">
+        Studylit · Food Helper · Traffic Chandigarh
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="content">
+      <div class="icon"><img src="skills.png"></div>
+      <div class="number" data-target="4" data-suffix="%">4</div>
+      <div class="label">skills learned</div>
+      <div class="details">
+        HTML · Python · UI Design · Graphic Design
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMICS -->
+  <section>
+    <div class="content">
+      <div class="icon"><img src="academic.gif"></div>
+      <div class="number" data-target="96.7" data-suffix="%">96.7%</div>
+      <div class="label">Class 5 Final Result</div>
+    </div>
+  </section>
+
+  <section class="compact">
+    <div class="content">
+      <div class="number" data-target="97.7" data-suffix="%">97.7%</div>
+      <div class="label">Class 6 Unit 1</div>
+    </div>
+  </section>
+
+  <section class="compact">
+    <div class="content">
+      <div class="number" data-target="95.0" data-suffix="%">95.0%</div>
+      <div class="label">Class 6 Term 1</div>
+    </div>
+  </section>
+
+  <section class="compact">
+    <div class="content">
+      <div class="number" data-target="97.0" data-suffix="%">97.0%</div>
+      <div class="label">Class 6 Unit 2</div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="award.png"></div>
+      <div class="number" data-target="5" data-suffix="%"> 5 </div>
+      <div class="label">awards earned</div>
+      <div class="details">
+        ASSET Medals · Scratch Medal · Academic Excellence Awards
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="participation.png"></div>
+      <div class="number" data-target="2" data-suffix="%"> 2 </div>
+      <div class="label">Competitions Participated In</div>
+      <div class="details">
+        Poster Designing · App Prototype Making 
+      </div>
+    </div>
+  </section>
+
+
+   <section>
+    <div class="content">
+      <div class="icon"><img src="project.png"></div>
+      <div class="number" data-target="5" data-suffix="%"> 5 </div>
+      <div class="label">Projects shown on Project Day</div>
+      <div class="details">
+        Astro Dash · Studylit · Chai Rush · Ping-Pong · Dodge Basketball · Dafiq.fun
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="clock.gif"></div>
+      <div class="number" data-target="24" data-suffix="%"> 24+ </div>
+      <div class="label">Hours spent on each project </div>
+      <div class="details">
+       
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="prefect.png"></div>
+      <div class="number" data-target="1" data-suffix="%"> 1 </div>
+      <div class="label"> time got chosen for an important role.</div>
+      <div class="details">
+       Promoted to Member of School Cabinet
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="sleep.png"></div>
+      <div class="number" data-target="3,782" data-suffix="%"> 3,782  </div>
+      <div class="label"> hours of sleep in 2025</div>
+      <div class="details">
+       that means 157 days and 14 hours 
+      </div>
+    </div>
+  </section>
+
+
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="fail.png"></div>
+      <div class="number" data-target="4" data-suffix="%"> 4 </div>
+      <div class="label"> failed projects </div>
+      <div class="details">
+       Chernobyll · Comic · Allify · Chicken Jockey
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="stadium.png"></div>
+      <div class="number" data-target="1" data-suffix="%"> 1 </div>
+      <div class="label"> Cricket match watched in a stadium</div>
+      <div class="details">
+       RCB VS PBKS - IPL 2025 Qualifier 1 : RCB Won and Qualified to the Final 
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <section class="no-fog">
+    <div class="content">
+      <div class="logo"></div>
+      <div class="subtitle">
+        In a year full of tension, sports continued to bring emotion, unity, and unforgettable moments.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="rcb.jpg"></div>
+      <div class="number" data-target="1" data-suffix="%"> 1st  </div>
+      <div class="label"> IPL trophy for RCB! </div>
+      <div class="details">
+       RCB VS PBKS - IPL 2025 Final : RCB Won 
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="champions.jpg"></div>
+      <div class="number" data-target="3" data-suffix="%"> 3rd   </div>
+      <div class="label"> time India won the Champions Trophy!</div>
+      <div class="details">
+       IND VS NZ - Champions Trophy 2025 Final : IND Won 
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="rohit.webp"></div>
+      <div class="number" data-target="4" data-suffix="%">  4  </div>
+      <div class="label"> years of Rohit Sharma's captaincy ends</div>
+      <div class="details">
+       heartbreak..
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="world-cup.jpg"></div>
+      <div class="number" data-target="4" data-suffix="%">  1st   </div>
+      <div class="label"> Women's world cup won by India.</div>
+      <div class="details">
+       India Women clinch their first ever world cup trophy!
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="roko.webp"></div>
+      <div class="number" data-target="4" data-suffix="%">  1st & 2nd  </div>
+      <div class="label"> ICC batting rankings clinched by Indian players. </div>
+      <div class="details">
+       Virat Kohli and Rohit Sharma (ROKO) claimed 1st and 2nd ICC Rankings in Batting
+      </div>
+    </div>
+  </section>
+
+
+  <section class="no-fog">
+    <div class="content">
+      <div class="logo"></div>
+      <div class="subtitle">
+        Despite conflicts and challenges, the world made quiet but meaningful progress in 2025.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="people.png"></div>
+      <div class="number" data-target="~132,399,000" data-suffix="%"> ~132,399,000 </div>
+      <div class="label"> more people on Earth in 2025</div>
+      <div class="details">
+       Does the world seem more crowded now?
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="war.png"></div>
+      <div class="number" data-target="4" data-suffix="%">  7th    </div>
+      <div class="label"> Major terror attack by Pakistan </div>
+      <div class="details">
+       Tensions arised between India and Pakistan in May 2025
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="america.png"></div>
+      <div class="number" data-target="4" data-suffix="%">  150    </div>
+      <div class="label"> countries, Trump started a tarrif war. </div>
+      <div class="details">
+       USA's President Donald Trump started tarrif wars with various countries.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="temperature.png"></div>
+      <div class="number" data-target="4" data-suffix="%">  2025    </div>
+      <div class="label"> was one of the hottest year on record.</div>
+      <div class="details">
+       2025 was one of the warmest years!
+      </div>
+    </div>
+  </section>
+
+
+  <section class="no-fog">
+    <div class="content">
+      <div class="logo"></div>
+      <div class="subtitle">
+        Here on Earth, we often think that things are getting worse, but there are a few good things too!
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="solar.png"></div>
+      <div class="number" data-target="4" data-suffix="%">  ~262.74   </div>
+      <div class="label">  GW was the total non-fossil fuel capacity in 2025!</div>
+      <div class="details">
+       India also hit 50% of installed electrical power capacity from non-fossil sources, years ahead of schedule.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="electricity.png"></div>
+      <div class="number" data-target="4" data-suffix="%">  5%   </div>
+      <div class="label">  more of the global population as access to electricty. </div>
+      <div class="details">
+       That's a massive increase as compared to 2024.
+      </div>
+    </div>
+  </section>
+
+  <section class="no-fog">
+    <div class="content">
+      <div class="logo"></div>
+      <div class="subtitle">
+        Technology often feels overwhelming, but 2025 showed how it can also solve real-world problems.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="ai.png"></div>
+      <div class="number" data-target="4" data-suffix="%">  14,000,000  </div>
+      <div class="label">  jobs displaced by AI in 2025. </div>
+      <div class="details">
+       Will AI take over the world?
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="youtube.png"></div>
+      <div class="number" data-target="4" data-suffix="%">  400,000,000 </div>
+      <div class="label">  subscribers hit by Mr. Beast </div>
+      <div class="details">
+       Mr. Beast became the first youtuber ever to surpass 400,000,000 subscribers.
+      </div>
+    </div>
+  </section>
+
+  <section class="no-fog">
+    <div class="content">
+      <div class="logo"></div>
+      <div class="subtitle">
+        In 2025, humanity’s eyes turned even more to the heavens — with historic missions, groundbreaking collaborations, and new steps toward exploring worlds beyond Earth.
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="comet.png"></div>
+      <div class="number" data-target="4" data-suffix="%"> 165+</div>
+      <div class="label"> orbital launches by SpaceX in 2025.</div>
+      <div class="details">
+       SpaceX launched 165+ orbital launches, a new record for a company in a single year.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="peace.png"></div>
+      <div class="number" data-target="4" data-suffix="%"> 60+ </div>
+      <div class="label"> countries have signed the Artemis Accords in 2025.</div>
+      <div class="details">
+       The Artemis Accords promotes committing to peaceful, shared exploration principles
+      </div>
+    </div>
+  </section>
+
+
+  <section class="no-fog">
+    <div class="content">
+      <div class="logo"></div>
+      <div class="subtitle">
+      History remembers events. The internet remembers memes.
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="67.png"></div>
+      <div class="number" data-target="4" data-suffix="%"> 2,000,000+ </div>
+      <div class="label"> TikTok posts used the hastag "#67" in 2025.</div>
+      <div class="details">
+       The word 67 has no meaning!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="content">
+      <div class="icon"><img src="global warming.png"></div>
+      <div class="number" data-target="4" data-suffix="%"> 100,000,000+ </div>
+      <div class="label"> memes used the term "2025 : Error 451"</div>
+      <div class="details">
+       People used this to joke about global warming!
+      </div>
+    </div>
+  </section>
+
+  <!-- END -->
+  
+  <section>
+    <div class="content">
+      <div class="label"> 2025 was one of the up and downs for humanity. Who knows what will happen in 2026? <br> Made with ❤️ by Dafiq Gupta <br> E-Mail: codinghallofficial.2014@gmail.com</div>
+    </div>
+  </section>
+<center>
+  <div class="newsletter-tagline">
+      <a href="D:\Dafiq.Fun\dafiqfun.html" target="_blank" style="text-decoration:none;color:inherit;">
+        Go back to Base Camp
+      </a>
+    </div>
+    </center>
+
+
+
+  <!-- MUSIC PLAYER -->
+<div class="music-player">
+  <button id="playPause">▶</button>
+  <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5">
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="next best thing.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- AUTO SCROLL BUTTON -->
+<button id="autoScrollBtn" style="
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  padding: 12px 18px;
+  font-size: 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: orange;
+  color: black;
+  cursor: pointer;
+  z-index: 999;
+">
+⏩ Auto Scroll
+</button>
+
+
+<script>
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+      } else {
+        entry.target.classList.remove("active");
+      }
+    });
+  },
+  {
+    threshold: 0.55
+  }
+);
+
+sections.forEach(section => observer.observe(section));
+
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("playPause");
+const volume = document.getElementById("volume");
+
+music.volume = 0.5;
+
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    btn.textContent = "⏸";
+  } else {
+    music.pause();
+    btn.textContent = "▶";
+  }
+});
+
+volume.addEventListener("input", () => {
+  music.volume = volume.value;
+});
+
+
+const numbers = document.querySelectorAll(".number[data-target]");
+
+function animateNumber(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || "";
+  const prefix = el.dataset.prefix || "";
+
+  let start = 0;
+  const duration = 900; // ms
+  const startTime = performance.now();
+
+  function update(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const value = start + (target - start) * progress;
+
+    el.textContent =
+      prefix +
+      (target % 1 === 0
+        ? Math.floor(value).toLocaleString()
+        : value.toFixed(1)) +
+      suffix;
+
+    if (progress < 1) requestAnimationFrame(update);
+  }
+
+  requestAnimationFrame(update);
+}
+
+const scrollBtn = document.getElementById("autoScrollBtn");
+let autoScroll = false;
+let currentSection = 0;
+let scrollInterval;
+
+function scrollToNextSection() {
+  if (currentSection >= sections.length - 1) {
+    clearInterval(scrollInterval);
+    autoScroll = false;
+    scrollBtn.textContent = "⏩ Auto Scroll";
+    return;
+  }
+  currentSection++;
+  sections[currentSection].scrollIntoView({ behavior: "smooth" });
+}
+
+scrollBtn.addEventListener("click", () => {
+  if (!autoScroll) {
+    autoScroll = true;
+    scrollBtn.textContent = "⏸ Pause Scroll";
+    scrollInterval = setInterval(scrollToNextSection, 5000); // scrolls to next section every 2s
+  } else {
+    autoScroll = false;
+    scrollBtn.textContent = "⏩ Auto Scroll";
+    clearInterval(scrollInterval);
+  }
+});
+
+</script>
+
+</body>
+</html>
+
+
+
+

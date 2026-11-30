@@ -1,0 +1,129 @@
+<html>
+  <head>
+    <title>What's Upcoming - Dafiq.Fun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        font-family: 'DK Yellow Lemon Sun', sans-serif;
+        text-align: center;
+      }
+
+      @font-face {
+        font-family: 'DK Yellow Lemon Sun';
+        src: url('fonts/DK Yellow Lemon Sun.otf') format('opentype');
+        font-weight: 800;
+        font-style: normal;
+      }
+
+      h1 {
+        font-family: "Shadows Into Light", cursive;
+        font-size: 3rem;
+        margin-top: 60px;
+        color: #000;
+      }
+
+      p {
+        font-size: 1.2rem;
+        color: #444;
+        margin-bottom: 40px;
+      }
+
+      .upcoming-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        padding: 20px;
+      }
+
+      .upcoming-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        padding: 30px 40px;
+        width: 280px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        text-align: left;
+        cursor: default;
+      }
+
+      .upcoming-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .upcoming-card h2 {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+        color: #111;
+      }
+
+      .upcoming-card p {
+        margin: 6px 0;
+        color: #555;
+      }
+
+      .back-btn {
+        background: #fff;
+        border: 2px solid #000;
+        border-radius: 10px;
+        font-size: 18px;
+        padding: 10px 20px;
+        cursor: pointer;
+        margin: 50px auto;
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+
+      .back-btn:hover {
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>🚀 What's Coming Up</h1>
+    <p>Here’s a peek at what’s cooking next on <strong>Dafiq.Fun</strong> 👀</p>
+
+    <div class="upcoming-container">
+      <div class="upcoming-card">
+        <h2>💀 Chernobyll : The Beginning</h2>
+        <p><b>Type:</b> Game</p>
+        <p><b>Planned Launch:</b> December 2025</p>
+      </div>
+
+      <div class="upcoming-card">
+        <h2>☕ Chai Rush: Reloaded</h2>
+        <p><b>Type:</b> Game Update</p>
+        <p><b>Planned Launch:</b> January 2026</p>
+      </div>
+
+      <div class="upcoming-card">
+        <h2>🎶 App of Dafiq.Fun</h2>
+        <p><b>Type:</b> Application</p>
+        <p><b>Planned Launch:</b> March 2026</p>
+      </div>
+
+      <div class="upcoming-card">
+        <h2>🧠 The Execuser 2000</h2>
+        <p><b>Type:</b> Execuse Maker</p>
+        <p><b>Planned Launch:</b> January 2026 👀</p>
+      </div>
+      <div class="upcoming-card">
+        <h2>Dafiq.Me</h2>
+        <p><b>Type:</b> Website</p>
+        <p><b>Planned Launch:</b> December 2025 </p>
+      </div>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='DafiqFun.html'">
+      ← Back to Dafiq.Fun
+    </button>
+  </body>
+</html>
