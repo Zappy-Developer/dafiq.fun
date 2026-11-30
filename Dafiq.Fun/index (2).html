@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dafiq.Fun</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.png" type="image/x-icon">
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DK Yellow Lemon Sun', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      background: linear-gradient(to bottom, #1081cd 0%, #2266ae 50%, #0c87a6 100%);
+      transition: background 1.2s ease-in-out, color 0.6s ease;
+      position: relative;
+    }
+
+    /* ❄ Snow */
+    .snow {
+      position: fixed;
+      inset: -200% 0 0 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(4px 4px at 10% 20%, #fff 55%, transparent 56%),
+        radial-gradient(3px 3px at 30% 50%, #fff 55%, transparent 56%),
+        radial-gradient(4px 4px at 50% 30%, #fff 55%, transparent 56%),
+        radial-gradient(3px 3px at 70% 70%, #fff 55%, transparent 56%),
+        radial-gradient(4px 4px at 90% 40%, #fff 55%, transparent 56%);
+      background-size: 200px 200px;
+      animation: snowFall 22s linear infinite;
+      opacity: 1;
+      z-index: 900;
+      filter: drop-shadow(0 0 2px white);
+    }
+
+    @keyframes snowFall { to { transform: translateY(1200px); } }
+
+    /* Sparkles */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      animation: sparkle 12s linear infinite;
+      z-index: 0;
+    }
+    @keyframes sparkle { 0% {background-position:0 0;} 100% {background-position:100px 100px;} }
+
+    /* Clouds */
+    .clouds-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 400; }
+    .cloud {
+      position: absolute;
+      background: url('cloud.png') no-repeat;
+      background-size: contain;
+      width: 200px; height: 100px;
+      opacity: 0.2;
+      transition: opacity 1s ease, filter 1s ease;
+    }
+
+    /* Night mode */
+    body.night {
+      background: linear-gradient(to bottom, #0b1a33 0%, #08162b 50%, #050d1a 100%);
+    }
+    body.night .snow { opacity: 0.6; filter: drop-shadow(0 0 3px white); }
+    body.night .cloud { opacity: 0.12; filter: blur(2px); }
+
+    .stars {
+      position: fixed; inset:0;
+      background:
+        radial-gradient(1px 1px at 20% 30%, white, transparent),
+        radial-gradient(1px 1px at 70% 60%, white, transparent),
+        radial-gradient(1px 1px at 40% 80%, white, transparent),
+        radial-gradient(1px 1px at 90% 20%, white, transparent);
+      background-size: 300px 300px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+      transition: opacity 1.2s ease;
+    }
+    body.night .stars { opacity: 0.6; }
+
+    /* Cursor trail */
+    .trail { position: fixed; width:10px; height:10px; border-radius:50%; background: radial-gradient(circle,#fff,#bcdcff); pointer-events:none; z-index:10000; opacity:0.9; }
+
+    /* Music player */
+    .music-player {
+      position: fixed; bottom:20px; right:20px;
+      background: orange;
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      z-index: 10001;
+      font-family: "Sophisto OT W01 DGauge";
+    }
+    .music-player button {
+      border:none; background:#222; color:white; width:42px;height:42px;border-radius:50%; font-size:18px;cursor:pointer; transition:0.2s;
+    }
+    .music-player button:hover { background:#444; transform:scale(1.08); }
+    .music-controls { display:flex; flex-direction:column; font-size:14px; }
+    .music-controls input[type="range"] { width:90px; }
+
+    /* NAV */
+    nav {
+     
+      position: fixed;
+  
+  left: 10px;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+  max-height: 90vh; /* limit height so it can scroll */
+  padding-right: 4px; /* for scrollbar space */
+  overflow-y: auto;
+   top: 0;
+  bottom: 0;
+  max-height: none; /* remove 90vh */
+  height: 100vh;    /* take full viewport height */
+  overflow-y: auto; /* scroll if needed */
+  padding: 20px 10px; /* optional padding inside */
+    }
+
+    nav::-webkit-scrollbar {
+  width: 10px;
+}
+
+nav::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+
+nav::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #00cfff, #ff6fd8);
+  border-radius: 5px;
+}
+
+nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #00a0d1, #ff4aa1);
+}
+
+/* Firefox scrollbar */
+nav {
+  scrollbar-width: thin;
+  scrollbar-color: #00cfff #00000033; /* thumb color / track color */
+}
+    .newsletter-tagline, .upcoming-btn {
+      background: rgba(255,255,255,0.9);
+      border:1px solid #b5b5b5;
+      border-radius:10px;
+      cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      font-size:17px;
+      padding:8px 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+    .newsletter-tagline:hover, .upcoming-btn:hover { transform: scale(1.05); box-shadow:0 6px 14px rgba(0,0,0,0.15); }
+    .main-content { margin-left:220px; padding:20px; flex:1;}
+
+    header { display:flex; flex-direction:column; align-items:center; margin-top:20px; }
+    header img { height:120px; }
+
+    /* Cards */
+    .cards-container { display:flex; flex-wrap:wrap; justify-content:center; gap:40px; margin-bottom:50px; }
+    .card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border-radius:14px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.08);
+      cursor:pointer;
+      width:350px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-6px) scale(1.03); box-shadow:0 16px 30px rgba(0,0,0,0.15); }
+    .img-container img { width:100%; border-radius:10px; }
+
+    /* Shadows Into Light Text */
+    .shadows-into-light-regular { font-family: 'Shadows Into Light', cursive; font-size:2rem; margin:0.5em 0; color:white; text-align:center; }
+
+    .section-title { margin:40px 0 20px; }
+
+    /* Logo fix for transition */
+    .logo-wrap { position: relative; height: 120px; margin-bottom: 12px; }
+    .logo { position: absolute; top: 0; left: 50%; transform: translateX(-50%) scale(1); height: 120px; transition: transform 0.8s ease, opacity 0.8s ease; z-index: 1000; }
+    .logo-day { opacity: 1; transform: translateX(-50%) scale(1); }
+    .logo-night { opacity: 0; transform: translateX(-50%) scale(0.96); }
+    body.night .logo-day { opacity: 0; transform: translateX(-50%) scale(0.96); }
+    body.night .logo-night { opacity: 1; transform: translateX(-50%) scale(1); }
+
+    .winter-update {
+      font-family: 'Shadows Into Light', cursive;
+      font-size:3rem; text-align:center; margin:10px 0 40px;
+      background: linear-gradient(135deg,#00cfff,#ff6fd8);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3),0 0 10px rgba(255,255,255,0.6);
+      letter-spacing:2px;
+      animation: glow 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes glow { from{ text-shadow:2px 2px 4px rgba(0,0,0,0.3),0 0 10px rgba(255,255,255,0.6);} to{ text-shadow:2px 2px 6px rgba(0,0,0,0.3),0 0 20px rgba(255,255,255,0.9); } }
+
+    .massive-update { font-family:'Shadows Into Light', cursive; font-size:2.5rem; text-align:center; background: linear-gradient(135deg,#00cfff,#ff6fd8); -webkit-background-clip:text; letter-spacing:1.5px; margin:20px 0; line-height:2.5rem; color:white; }
+    .massive-update span { display:block; margin:8px 0; opacity:0; transform:translateY(20px); animation:fadeIn 0.8s forwards; }
+    .massive-update span:nth-child(1) { animation-delay:0s; }
+    .massive-update span:nth-child(2) { animation-delay:0.3s; }
+    .massive-update span:nth-child(3) { animation-delay:0.6s; }
+    .massive-update span:nth-child(4) { animation-delay:0.9s; }
+    .massive-update span:nth-child(5) { animation-delay:1.2s; }
+    .massive-update span:nth-child(6) { animation-delay:1.5s; }
+    @keyframes fadeIn { to{ opacity:1; transform:translateY(0); } }
+
+    .endtext { text-align:center; margin:40px 0; color:#333; }
+    .endtext h2 { color:white; opacity:1; text-shadow:0 3px 6px rgba(0,0,0,0.4); }
+
+    .gmail-btn { display:inline-flex; align-items:center; background:white; border:1px solid #b5b5b5; border-radius:10px; padding:10px 15px; margin:5px; text-decoration:none; color:inherit; transition: transform 0.15s, box-shadow 0.15s; }
+    .gmail-btn:hover { transform: scale(1.05); box-shadow:0 6px 14px rgba(0,0,0,0.15); }
+
+    .counter-card { text-align: center; padding: 20px; background: rgba(255,255,255,0.5); backdrop-filter: blur(8px); border-radius: 14px; width: 200px; transition: transform 0.25s, box-shadow 0.25s; }
+    .counter-card:hover { transform: translateY(-6px) scale(1.05); box-shadow: 0 16px 30px rgba(0,0,0,0.15); }
+    .counter-card .counter { font-size: 2rem; font-family: 'Shadows Into Light', cursive; color: #00cfff; text-shadow: 0 0 6px #fff; margin: 10px 0; }
+    .counter-card p { font-size: 1rem; color: #333; }
+
+    .nav-separator {
+  border: none;          /* remove default border */
+  height: 2px;           /* thickness */
+  background: rgba(255,255,255,0.4); /* semi-transparent white line */
+  margin: 15px 0;        /* spacing above and below */
+  border-radius: 2px;    /* slightly rounded edges */
+  transition: background 0.6s ease;
+}
+
+/* Night mode adjustment */
+body.night .nav-separator {
+  background: rgba(255,255,255,0.7); /* brighter for night */
+}
+
+.mini-snow {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 1;
+  z-index: 10000;
+  box-shadow: 0 0 4px white;
+}
+
+.ribbon {
+  position: absolute;
+  top: 10px;
+  left: -8px;
+  background: red;
+  color: white;
+  padding: 6px 12px;
+  font-size: 13px;
+  transform: rotate(-12deg);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+
+.ribbon-two {
+  position: absolute;
+  top: 10px;
+  right: -8px;
+  background: red;
+  color: white;
+  padding: 6px 12px;
+  font-size: 13px;
+  transform: rotate(12deg);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+
+.ribbon-three {
+  position: absolute;
+  bottom: 10px;
+  right: -8px;
+  background: red;
+  color: white;
+  padding: 6px 12px;
+  font-size: 13px;
+  transform: rotate(-12deg);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.ribbon-four {
+  position: absolute;
+  bottom: 10px;
+  left: -8px;
+  background: red;
+  color: white;
+  padding: 6px 12px;
+  font-size: 13px;
+  transform: rotate(12deg);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+  </style>
+</head>
+<body>
+
+  <div class="clouds-container"></div>
+  <div class="snow"></div>
+  <div class="stars"></div>
+
+  <!-- NAV -->
+  <nav>
+    <hr class="nav-separator">
+
+    <div class="upcoming-btn"><a href="#scratch" style="text-decoration:none;color:inherit;">🎮 Scratch Games</a></div>
+    <div class="upcoming-btn"><a href="#websites" style="text-decoration:none;color:inherit;">🌐 Websites & Programs</a></div>
+    <div class="upcoming-btn"><a href="#canva" style="text-decoration:none;color:inherit;">🎨 Canva Designs</a></div>
+    <div class="upcoming-btn"><a href="#apps" style="text-decoration:none;color:inherit;">📱 Applications</a></div>
+
+    <div class="newsletter-tagline">
+      <a href="https://mail.google.com/mail/u/0/#drafts" target="_blank" style="text-decoration:none;color:inherit;">
+        <img src="generalmail.svg" height="25" style="margin-right:8px;"> Get in Contact!
+      </a>
+    </div>
+
+
+
+    <div class="newsletter-tagline">
+      <a href="https://forms.gle/rhSg9khMPraD2vNs9" target="_blank" style="text-decoration:none;color:inherit;">
+        <img src="generalmail.svg" height="25" style="margin-right:8px;"> Suggest Us!
+      </a>
+    </div>
+    <div class="newsletter-tagline">
+      <a href="dafiq.me.html" target="_blank" style="text-decoration:none;color:inherit;"> Dafiq.Me</a>
+    </div>
+    <div class="newsletter-tagline">
+      <a href="winter.html" target="_blank" style="text-decoration:none;color:inherit;"> ❄️ Winter Update ❄️</a>
+    </div>
+    <hr class="nav-separator">
+
+    <div class="upcoming-btn" id="modeToggle">🌙 Night Mode</div>
+
+    <hr class="nav-separator">
+
+    <div id="scoreboard" style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
+      <div class="upcoming-btn">❄ Snowflakes: <span id="snowflakes-count">0</span></div>
+      <div class="upcoming-btn">🎮 Scratch Projects Clicked: <span id="scratch-count">0</span></div>
+      <div class="upcoming-btn">🌐 Websites Visited: <span id="websites-count">0</span></div>
+      <div class="upcoming-btn">🎵 Music Plays: <span id="music-count">0</span></div>
+    </div>
+    <hr class="nav-separator">
+
+  </nav>
+
+  <div class="main-content">
+    <header class="hero-header">
+      <div class="logo-wrap">
+        <img src="dafiq.fun day.png" class="logo logo-day">
+        <img src="dafiq.fun night.png" class="logo logo-night">
+      </div>
+      <h3 class="shadows-into-light-regular">games and stuff by dafiq :D</h3>
+      <h1 class="winter-update">WINTER UPDATE!!!</h1>
+      <h1 class="winter-update">2025 WRAPUP JUST DROPPED!! (EXCLUSIVE - 1 MONTH )</h1>
+    </header>
+
+    <!-- SCRATCH -->
+    <h3 id="scratch" class="shadows-into-light-regular section-title">Scratch Games</h3>
+    <div class="cards-container" id="scratch-cards">
+      <div class="card" data-url="https://scratch.mit.edu/users/DafiqGupta/"><div class="img-container"><img src="image (11).png"></div></div>
+      <div class="card" data-url="https://scratch.mit.edu/projects/1093400018"><div class="img-container"><img src="Untitled design (11).png"></div></div>
+      <div class="card" data-url="https://scratch.mit.edu/projects/1179716907/"><div class="img-container"><img src="Untitled design (12).png"></div></div>
+    </div>
+
+    <!-- WEBSITES -->
+    <h3 id="websites" class="shadows-into-light-regular section-title">Websites & Programs</h3>
+    <div class="cards-container" id="websites-cards">
+      <div class="card" data-url="Techar.In.html"><div class="img-container"><img src="Untitled design (13).png"></div></div>
+      <div class="card" data-url="https://colab.research.google.com/drive/1aP6yANh_7xdqbuN-1RhTDvVzdh9Wr-AP#scrollTo=jRU-rxU_lscu"><div class="img-container"><img src="Untitled design 16.png"></div></div>
+      <div class="card" data-url="https://colab.research.google.com/drive/1ARRRh1fYpOPu2R9aMRU5YUEe7GkcXGcy"><div class="img-container"><img src="Untitled design 15.png"></div></div>
+      <div class="card ribbon-card" data-url="D:\2025-Wrapup\Wrapup.html"><div class="img-container"><img src="wrapup.png"></div><div class="ribbon">JUST DROPPED</div><div class="ribbon-two"> EXCLUSIVE DROP! </div><div class="ribbon-three">JUST DROPPED</div><div class="ribbon-four">EXCLUSIVE DROP!</div></div>
+    </div>
+
+    <!-- CANVA -->
+    <h3 id="canva" class="shadows-into-light-regular section-title">Canva Designs</h3>
+    <div class="cards-container" id="canva-cards">
+      <div class="card" data-url="https://www.canva.com/design/DAGz-4ZncWA/8BXrjDZB8y7ab-2_9Tf-Zw/edit"><div class="img-container"><img src="Untitled design (14).png"></div></div>
+      <div class="card" data-url="https://www.canva.com/design/DAG3OxHVP14/y4owNN8QzAWfiqiREADL8QQ/edit"><div class="img-container"><img src="21.png"></div></div>
+    </div>
+
+    <!-- APPS -->
+    <h3 id="apps" class="shadows-into-light-regular section-title">Applications</h3>
+    <div class="cards-container" id="apps-cards">
+      <div class="card" data-url="https://www.figma.com/design/6pXugZjver83gE0KL1IcNw/Onboarding--Login---Register---App-Ui--Community---Copy-"><div class="img-container"><img src="Untitled design 17.png"></div></div>
+      <div class="card" data-url="https://ai2.appinventor.mit.edu/#5987607131521024"><div class="img-container"><img src="Untitled design 20.png"></div></div>
+    </div>
+
+    <div class="endtext shadows-into-light-regular">
+      <h2>Hi! I'm Dafiq. This is where I make stuff on the web. <br> Many of my projects are not uploaded here because they are lost <br> Obligatory Links- <br> E-Mail: codinghall2014@gmail.com <br></h2>
+      <h1 class="massive-update">
+        <span>🎉 MASSIVE UPDATE! 🎉</span>
+        <span>✨ UI Fully Updated ✨</span>
+        <span>📄 Article About Me at Dafiq.Me</span>
+        <span>❄️ Snow Effects & Cursor Trail ❄️</span>
+        <span>🎵 Background Music Added 🎵</span>
+        <span>❄️ Clouds Moving & Background Colour ❄️</span>
+        <span>📄 Winter Scorecard</span>
+      </h1>
+
+      <h1 class="massive-update">
+        <span>🎉 2025 Wrapup Just Dropped! It's Exclusive (2 Weeks Only). Hope you liked it! 🎉</span>
+      </h1>
+
+      <a class="gmail-btn" href="https://mail.google.com" target="_blank">Google Mail</a>
+      <a class="gmail-btn" href="https://scratch.mit.edu/users/DafiqGupta/" target="_blank">Scratch Account</a>
+    </div>
+  </div>
+
+  <!-- MUSIC PLAYER -->
+  <div class="music-player">
+    <button id="playPause">▶</button>
+    <div class="music-controls">
+      <span>Music</span>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.15">
+    </div>
+    <audio id="bgMusic" loop>
+      <source src="lofi.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    // Cursor Trail
+    const trails = [];
+    for(let i=0;i<16;i++){
+      const t = document.createElement("div");
+      t.className="trail";
+      document.body.appendChild(t);
+      trails.push({el:t,x:0,y:0});
+    }
+    let mx=0,my=0;
+    window.addEventListener("mousemove", e=>{ mx=e.clientX; my=e.clientY; });
+    function animate(){ 
+      let x=mx, y=my; 
+      trails.forEach(t=>{ 
+        t.x += (x-t.x)*0.35; 
+        t.y += (y-t.y)*0.35; 
+        t.el.style.transform = `translate(${t.x}px,${t.y}px)`; 
+        x=t.x; y=t.y; 
+      }); 
+      requestAnimationFrame(animate); 
+    }
+    animate();
+
+    // Music Player
+    const music = document.getElementById("bgMusic");
+    const playBtn = document.getElementById("playPause");
+    const volume = document.getElementById("volume");
+    volume.addEventListener("input",()=>{ music.volume = volume.value; });
+
+    let musicPlays = 0;
+    const musicCountEl = document.getElementById("music-count");
+
+    playBtn.addEventListener("click", ()=>{
+      if(music.paused){
+        music.play();
+        playBtn.textContent="⏸";
+        musicPlays++;
+        musicCountEl.textContent = musicPlays;
+      } else {
+        music.pause();
+        playBtn.textContent="▶";
+      }
+    });
+
+    // Clouds
+    const cloudCount=8;
+    const cloudsContainer=document.querySelector(".clouds-container");
+    for(let i=0;i<cloudCount;i++){
+      const cloud=document.createElement("div");
+      cloud.className="cloud";
+      const scale=0.6+Math.random();
+      cloud.style.width=200*scale+"px";
+      cloud.style.height=100*scale+"px";
+      cloud.dataset.x=Math.random()*window.innerWidth;
+      cloud.dataset.y=Math.random()*window.innerHeight*0.6;
+      cloud.dataset.speed=0.15+Math.random()*0.25;
+      cloud.style.transform=`translate(${cloud.dataset.x}px,${cloud.dataset.y}px)`;
+      cloudsContainer.appendChild(cloud);
+    }
+    const clouds=document.querySelectorAll(".cloud");
+    function animateClouds(){
+      clouds.forEach(cloud=>{
+        let x=parseFloat(cloud.dataset.x),y=parseFloat(cloud.dataset.y);
+        const speed=parseFloat(cloud.dataset.speed);
+        x+=speed; y+=Math.sin(x/200)*0.05;
+        if(x>window.innerWidth+200){x=-200;y=Math.random()*window.innerHeight*0.6;}
+        cloud.dataset.x=x; cloud.dataset.y=y;
+        cloud.style.transform=`translate(${x}px,${y}px)`;
+      });
+      requestAnimationFrame(animateClouds);
+    }
+    animateClouds();
+
+    // Night Mode
+    const toggle=document.getElementById("modeToggle");
+    const body=document.body;
+    if(localStorage.getItem("winterMode")==="night"){ body.classList.add("night"); toggle.textContent="☀️ Day Mode"; }
+    toggle.addEventListener("click", ()=>{
+      body.classList.toggle("night");
+      if(body.classList.contains("night")){ toggle.textContent="☀️ Day Mode"; localStorage.setItem("winterMode","night"); }
+      else{ toggle.textContent="🌙 Night Mode"; localStorage.setItem("winterMode","day"); }
+    });
+
+    // Interaction Counters
+    const snowflakesCountEl = document.getElementById('snowflakes-count');
+    snowflakesCountEl.textContent = document.querySelectorAll('.snow').length * 50;
+
+    const scratchCountEl = document.getElementById('scratch-count');
+    let scratchClicks = 0;
+    document.querySelectorAll('#scratch-cards .card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        scratchClicks++;
+        scratchCountEl.textContent = scratchClicks;
+        window.open(card.dataset.url, '_blank');
+      });
+    });
+
+    const websitesCountEl = document.getElementById('websites-count');
+    let websiteClicks = 0;
+    document.querySelectorAll('#websites-cards .card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        websiteClicks++;
+        websitesCountEl.textContent = websiteClicks;
+        window.open(card.dataset.url, '_blank');
+      });
+    });
+
+    document.querySelectorAll('#canva-cards .card').forEach(card=>{
+      card.addEventListener('click', ()=>{ window.open(card.dataset.url, '_blank'); });
+    });
+    document.querySelectorAll('#apps-cards .card').forEach(card=>{
+      card.addEventListener('click', ()=>{ window.open(card.dataset.url, '_blank'); });
+    });
+// Make sure your logo has class "logo-day" or "logo-night"
+const logos = document.querySelectorAll('.dafiq.fun day.png, .dafiq.fun day.png');
+
+logos.forEach(logo => {
+  logo.addEventListener('click', () => {
+    createMiniSnow(50); // number of snowflakes per click
+  });
+});
+
+function createMiniSnow(count) {
+  for(let i=0; i<count; i++){
+    const snowflake = document.createElement('div');
+    snowflake.className = 'mini-snow';
+    snowflake.style.left = (logos[0].offsetLeft + logos[0].offsetWidth/2) + 'px';
+    snowflake.style.top = (logos[0].offsetTop + logos[0].offsetHeight/2) + 'px';
+    document.body.appendChild(snowflake);
+
+    // Random velocity
+    const vx = (Math.random() - 0.5) * 6;
+    const vy = Math.random() * 6 + 2;
+    let x = parseFloat(snowflake.style.left);
+    let y = parseFloat(snowflake.style.top);
+
+    const animate = () => {
+      y += vy;
+      x += vx;
+      snowflake.style.transform = `translate(${x - logos[0].offsetLeft}px, ${y - logos[0].offsetTop}px)`;
+      snowflake.style.opacity -= 0.02;
+      if (snowflake.style.opacity <= 0) {
+        snowflake.remove();
+      } else {
+        requestAnimationFrame(animate);
+      }
+    }
+    animate();
+  }
+}
+
+  </script>
+</body>
+</html> 
+
