@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAFIQ FUN CREDITS</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* Flat black background */
+            color: #f5c518;
+            font-family: 'Shadows Into Light', cursive;
+            overflow-x: hidden;
+            scrollbar-width: none; 
+        }
+        body::-webkit-scrollbar { display: none; }
+
+        /* Normal Header - No "crystal" or radial effects */
+        .main-header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #000;
+        }
+
+        .main-header h1 {
+            font-size: 5rem;
+            color: #f5c518; /* Consistent color */
+            margin: 0;
+            letter-spacing: 5px;
+        }
+
+        .main-header p {
+            font-size: 1.8rem;
+            color: #ffffff;
+            opacity: 0.8;
+            margin-top: 20px;
+        }
+
+        /* The Fog Sections */
+        section {
+            min-height: 55vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            transition: all 1.2s ease; /* Slower unfog transition */
+            
+            /* Fog state */
+            opacity: 0;
+            filter: blur(15px);
+            transform: translateY(30px);
+        }
+
+        section.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        h2 { font-size: 3rem; color: #f5c518; margin-bottom: 10px; }
+        p { font-size: 2.2rem; color: #eee; margin: 5px 0; }
+
+        /* Images and Links */
+        .credit-img {
+            width: 320px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border: 1px solid rgba(245, 197, 24, 0.5);
+        }
+
+        a {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Controls */
+        .controls-bar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: orange;
+            padding: 12px 30px;
+            border-radius: 50px;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        #scrollBtn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #000;
+            text-transform: uppercase;
+        }
+
+        input[type="range"] { cursor: pointer; accent-color: #000; }
+
+        .end-spacer { height: 100vh; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="sunroof.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="main-header">
+        <h1>DAFIQ.FUN CREDITS</h1>
+        <p>Everyone deserves Credits! <br> Hit Play, Start the Music and Enjoy!</p>
+    </div>
+
+    <section>
+        <h2>CREATED BY</h2>
+        <p>Dafiq Gupta</p>
+    </section>
+
+    <section>
+        <h2>PROJECT LEAD</h2>
+        <img src="mypic.jpg" class="credit-img">
+        <p>DAFIQ FUN FOUNDER</p>
+    </section>
+
+    <section>
+        <h2>STARRING</h2>
+        <p>Dafiq Gupta</p>
+        <p>All the Codes!</p>
+    </section>
+
+    <section>
+        <h2>LINKS & PORTFOLIO</h2>
+        <p><a href="dafiqfun.html" target="_blank">Visit Website</a></p>
+    </section>
+
+     <section>
+        <h2> Front-End Engineering</h2>
+        <p>Shoutout to HTML5 AND CSS3 <br> Thanks Tim Bernees Lee and Håkon Wium Lie!</p>
+    </section>
+
+    <section>
+        <h2> Logic and Animation</h2>
+        <p> JAVAAAASCRIPTTTT! <br> let brain=null (:D)</p>
+    </section>
+
+    <section>
+        <h2> Visual Assets</h2>
+        <p> CANVAAAAAAAAAAAAAAA<br> Although I hate Australia for the 2023 World Cup buttt...</p>
+    </section>
+
+    <section>
+        <h2> Director of Innovation </h2>
+        <p> DAFIQ GUPTA <br> Oh, that's me!</p>
+    </section>
+
+    <section>
+        <h2> Advice and Suggestions</h2>
+        <p> Pawan Sir and Vandana Ma'am <br> thx for the adivce</p>
+    </section>
+
+    <section>
+        <h2> Developed in...</h2>
+        <p> Visual Studio Code!<br> Thanks Bill!</p>
+    </section>
+
+    <section>
+        <h2> Produced by</h2>
+        <p> Zangle Studios <br> <img src="zangle.png" class="credit-img"></p>
+    </section>
+
+    <section>
+        <h2> Founder of Zangle Studios</h2>
+        <p> Dafiq Guptaaaaa! <br> Again me??</p>
+    </section>
+
+    <section>
+        <h1>THE END</h1>
+        <p> Thx for all the support!<br>© 2026 DAFIQ FUN</p>
+
+    </section>
+
+    <div class="end-spacer"></div>
+
+    <div class="controls-bar">
+        <button id="scrollBtn">▶ Play</button>
+        <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
+    </div>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        const scrollBtn = document.getElementById("scrollBtn");
+        const volume = document.getElementById("volume");
+        const sections = document.querySelectorAll("section");
+
+        let isScrolling = false;
+        let scrollInterval;
+
+        // Fog Effect Observer
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add("active");
+                else entry.target.classList.remove("active");
+            });
+        }, { threshold: 0.3 });
+
+        sections.forEach(s => observer.observe(s));
+
+        // Start Scroll Logic
+        scrollBtn.addEventListener("click", () => {
+            if (!isScrolling) {
+                music.play().catch(e => console.log("User interaction needed"));
+                isScrolling = true;
+                scrollBtn.textContent = "⏸ Pause";
+                
+                scrollInterval = setInterval(() => {
+                    // Changed to 1 pixel per frame for a slower, smoother crawl
+                    window.scrollBy(0, 1); 
+                    
+                    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+                        clearInterval(scrollInterval);
+                        scrollBtn.textContent = "🔄 Replay";
+                        isScrolling = false;
+                    }
+                }, 25); // Increased interval time to make it slower
+            } else {
+                isScrolling = false;
+                music.pause();
+                scrollBtn.textContent = "▶ Resume";
+                clearInterval(scrollInterval);
+            }
+        });
+
+        volume.addEventListener("input", (e) => { music.volume = e.target.value; });
+    </script>
+</body>
+</html>

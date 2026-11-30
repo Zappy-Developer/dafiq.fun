@@ -1,0 +1,67 @@
+/* RESET LINKS */
+.upcoming-btn a, .newsletter-tagline a { text-decoration:none; color:inherit; width:100%; text-align:center; }
+
+/* BODY & BASE */
+body { margin:0; font-family:'Shadows Into Light', cursive; background:linear-gradient(to bottom,#1081cd,#2266ae,#0c87a6); transition:0.6s; overflow-x:hidden;}
+body.night { background:linear-gradient(to bottom,#0a1b2d,#1a2b45,#0c1a2b); color:#ddd;}
+
+/* NAV */
+nav { position:fixed; top:10px; left:10px; max-height:calc(100vh-20px); overflow-y:auto; }
+.upcoming-btn { width:220px; padding:12px 16px; margin:5px 0; background:rgba(255,255,255,0.9); border-radius:10px; border:1px solid #b5b5b5; cursor:pointer; display:flex; justify-content:center; align-items:center; transition:0.15s; }
+.upcoming-btn:hover { transform:scale(1.05); box-shadow:0 6px 14px rgba(0,0,0,0.15); }
+body.night .upcoming-btn { background:rgba(50,50,70,0.9); color:#eee; border-color:#888; }
+.nav-separator { height:2px; border:none; margin:15px 0; background:rgba(255,255,255,0.4); }
+body.night .nav-separator { background:rgba(255,255,255,0.7); }
+
+/* LOGO */
+.logo-wrap { position: relative; height:120px; margin-bottom:12px; }
+.logo { position:absolute; top:0; left:50%; transform:translateX(-50%); height:120px; transition:opacity 0.5s ease; }
+.logo-day { display:block; }
+.logo-night { display:none; }
+body.night .logo-day { display:none; }
+body.night .logo-night { display:block; }
+
+/* SECTION TITLES */
+.section-title { font-size:2rem; color:white; text-align:center; margin:20px 0; }
+.winter-update { font-size:3rem; background:linear-gradient(135deg,#00cfff,#ff6fd8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+/* CARDS */
+.cards-container { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; }
+/* NAV BUTTONS BIGGER */
+.upcoming-btn { 
+  width: 240px; 
+  font-size: 18px; /* bigger text */ 
+  padding: 14px 16px; 
+}
+
+/* CARDS BIGGER */
+.card { 
+  width: 280px; /* bigger card width */
+  max-width: 90vw; /* responsive for small screens */
+  padding: 15px; 
+}
+
+/* TIMER DISPLAY */
+#timerDisplay {
+  font-size: 20px;
+  text-align: center;
+  margin: 10px 0;
+  color: inherit;
+}
+
+.card:hover { transform:scale(1.05); box-shadow:0 10px 20px rgba(0,0,0,0.2); }
+body.night .card { background:rgba(20,30,50,0.8); color:#eee; }
+.card img { max-width:100%; border-radius:8px; }
+
+/* MUSIC PLAYER */
+.music-player { position:fixed; bottom:20px; right:20px; display:flex; gap:10px; background:red; padding:10px; border-radius:12px; z-index:10000; }
+.music-player button { width:40px; height:40px; border-radius:50%; border:none; background:greenyellow; cursor:pointer; }
+
+/* SNOW */
+.snow { position:fixed; inset:0; pointer-events:none; z-index:900; background-image: radial-gradient(2px 2px at 10% 20%, #fff 55%, transparent 56%), radial-gradient(2px 2px at 30% 50%, #fff 55%, transparent 56%), radial-gradient(2px 2px at 50% 30%, #fff 55%, transparent 56%); background-size:100px 100px; animation:snowFall 10s linear infinite; }
+@keyframes snowFall { to { transform:translateY(500px); } }
+
+/* TRAIL */
+.trail { position:fixed; width:10px; height:10px; border-radius:50%; background:radial-gradient(circle,#fff,#bcdcff); pointer-events:none; z-index:10000; }
+
+
