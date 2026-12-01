@@ -11,7 +11,6 @@
 
   <style>
 
-
 /* ❄ Snow */
 .snow {
   position: fixed;
@@ -43,10 +42,11 @@
   z-index: 10000;
   box-shadow: 0 0 4px white;
 }
+
 #backToTop {
   position: fixed;
   right: 25px;
-  bottom: 100px; 
+  bottom: 100px;
   width: 50px;
   height: 50px;
   background: rgba(255, 255, 255, 0.2);
@@ -58,167 +58,159 @@
   cursor: pointer;
   z-index: 10002;
   box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-
-  /* NEW STUFF FOR SMOOTHNESS */
-  opacity: 0;           /* Start invisible */
-  visibility: hidden;    /* Ensure it can't be clicked while invisible */
+  opacity: 0;
+  visibility: hidden;
   transition: opacity 0.5s ease, transform 0.3s ease, visibility 0.5s;
-  transform: translateY(20px); /* Start slightly lower so it "rises" in */
+  transform: translateY(20px);
 }
 
-/* When this class is added via JavaScript, the button fades in */
 #backToTop.show {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0); /* Move back to original position */
+  transform: translateY(0);
 }
 
 #backToTop:hover {
-  background: orange; /* Matches your music player */
+  background: orange;
   transform: scale(1.1) translateY(-5px);
 }
 
+html { scroll-behavior: smooth; }
 
-    html { scroll-behavior: smooth; }
+body {
+  font-family: 'DK Yellow Lemon Sun', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  background: linear-gradient(to bottom, #0099ff 0%, #2266ae 50%, #0037ff 100%);
+  transition: background 1.2s ease-in-out, color 0.6s ease;
+  position: relative;
+}
 
-    body {
-      font-family: 'DK Yellow Lemon Sun', sans-serif;
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      display: flex;
-      background: linear-gradient(to bottom, #0099ff 0%, #2266ae 50%, #0037ff 100%);
-      transition: background 1.2s ease-in-out, color 0.6s ease;
-      position: relative;
-    }
+/* Sparkles */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  animation: sparkle 12s linear infinite;
+  z-index: 0;
+}
+@keyframes sparkle { 0% {background-position:0 0;} 100% {background-position:100px 100px;} }
 
-    /* Sparkles */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0;
-      width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-      animation: sparkle 12s linear infinite;
-      z-index: 0;
-    }
-    @keyframes sparkle { 0% {background-position:0 0;} 100% {background-position:100px 100px;} }
+/* Clouds */
+.clouds-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 400; }
+.cloud {
+  position: absolute;
+  background: url('cloud.png') no-repeat;
+  background-size: contain;
+  width: 200px; height: 100px;
+  opacity: 0.2;
+  transition: opacity 1s ease, filter 1s ease;
+}
 
-    /* Clouds */
-    .clouds-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 400; }
-    .cloud {
-      position: absolute;
-      background: url('cloud.png') no-repeat;
-      background-size: contain;
-      width: 200px; height: 100px;
-      opacity: 0.2;
-      transition: opacity 1s ease, filter 1s ease;
-    }
+/* Night mode */
+body.night {
+  background: linear-gradient(to bottom, #0b1a33 0%, #08162b 50%, #050d1a 100%);
+}
+body.night .snow { opacity: 0.6; filter: drop-shadow(0 0 3px white); }
+body.night .cloud { opacity: 0.12; filter: blur(2px); }
 
-    /* Night mode */
-    body.night {
-      background: linear-gradient(to bottom, #0b1a33 0%, #08162b 50%, #050d1a 100%);
-    }
-    body.night .snow { opacity: 0.6; filter: drop-shadow(0 0 3px white); }
-     body.night .cloud { opacity: 0.12; filter: blur(2px); }
+.stars {
+  position: fixed; inset:0;
+  background:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 70% 60%, white, transparent),
+    radial-gradient(1px 1px at 40% 80%, white, transparent),
+    radial-gradient(1px 1px at 90% 20%, white, transparent);
+  background-size: 300px 300px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 1.2s ease;
+}
+body.night .stars { opacity: 0.6; }
 
-    .stars {
-      position: fixed; inset:0;
-      background:
-        radial-gradient(1px 1px at 20% 30%, white, transparent),
-        radial-gradient(1px 1px at 70% 60%, white, transparent),
-        radial-gradient(1px 1px at 40% 80%, white, transparent),
-        radial-gradient(1px 1px at 90% 20%, white, transparent);
-      background-size: 300px 300px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 200;
-      transition: opacity 1.2s ease;
-    }
-    body.night .stars { opacity: 0.6; }
+/* Cursor trail */
+.trail { position: fixed; width:10px; height:10px; border-radius:50%; background: radial-gradient(circle,#fff,#bcdcff); pointer-events:none; z-index:10000; opacity:0.9; }
 
-    /* Cursor trail */
-    .trail { position: fixed; width:10px; height:10px; border-radius:50%; background: radial-gradient(circle,#fff,#bcdcff); pointer-events:none; z-index:10000; opacity:0.9; }
-
-    @media (max-width: 600px) {
+@media (max-width: 600px) {
   .music-player {
     right: 20px;
-    bottom: 80px; /* Moves the music player ABOVE the chat bubble on mobile */
+    bottom: 80px;
   }
 }
-    
-    /* Music player */
-    .music-player {
-      position: fixed; bottom:20px; right:100px;
-      background: orange;
-      backdrop-filter: blur(8px);
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex; align-items: center; gap: 12px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-      z-index: 10001;
-      font-family: "Sophisto OT W01 DGauge";
-    }
-    .music-player button {
-      border:none; background:#222; color:white; width:42px;height:42px;border-radius:50%; font-size:18px;cursor:pointer; transition:0.2s;
-    }
-    .music-player button:hover { background:#444; transform:scale(1.08); }
-    .music-controls { display:flex; flex-direction:column; font-size:14px; }
-    .music-controls input[type="range"] { width:90px; }
 
-    /* --- SIDEBAR AND RESIZER FIX --- */
-    nav {
-      position: fixed;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 220px; /* Starting width */
-      min-width: 150px;
-      max-width: 500px;
-      height: 100vh;
-      overflow-y: auto;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(5px);
-      padding: 20px 10px;
-      box-sizing: border-box;
-    }
+/* Music player */
+.music-player {
+  position: fixed; bottom:20px; right:100px;
+  background: orange;
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  z-index: 10001;
+  font-family: "Sophisto OT W01 DGauge";
+}
+.music-player button {
+  border:none; background:#222; color:white; width:42px;height:42px;border-radius:50%; font-size:18px;cursor:pointer; transition:0.2s;
+}
+.music-player button:hover { background:#444; transform:scale(1.08); }
+.music-controls { display:flex; flex-direction:column; font-size:14px; }
+.music-controls input[type="range"] { width:90px; }
 
-    #resizer {
-      width: 8px;
-      cursor: col-resize;
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 1005;
-      background: rgba(255, 255, 255, 0.1);
-    }
-    #resizer:hover { background: rgba(255, 255, 255, 0.3); }
+/* --- SIDEBAR AND RESIZER FIX --- */
+nav {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 220px;
+  min-width: 150px;
+  max-width: 500px;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  padding: 20px 10px;
+  box-sizing: border-box;
+}
 
-    .main-content {
-      margin-left: 220px; 
-      padding: 20px;
-      flex: 1;
-      transition: none; /* Removed transition for smooth dragging */
-    }
+#resizer {
+  width: 8px;
+  cursor: col-resize;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1005;
+  background: rgba(255, 255, 255, 0.1);
+}
+#resizer:hover { background: rgba(255, 255, 255, 0.3); }
 
-    nav::-webkit-scrollbar { width: 10px; }
-    nav::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 5px; }
-    nav::-webkit-scrollbar-thumb { background:black; border-radius: 5px; }
+.main-content {
+  margin-left: 220px;
+  padding: 20px;
+  flex: 1;
+  transition: none;
+}
 
-    /* Centers text inside your sidebar buttons */
+/* Sidebar buttons */
 .newsletter-tagline, .upcoming-btn {
   background: rgba(255,255,255,0.9);
   border: 1px solid #b5b5b5;
   border-radius: 10px;
   cursor: pointer;
-  display: flex; 
-  align-items: center; 
-  justify-content: center; /* This centers the text horizontally */
-  text-align: center;      /* Ensures wrapped text is centered */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   font-size: 15px;
   padding: 10px;
   transition: transform 0.15s, box-shadow 0.15s;
@@ -229,55 +221,50 @@
   overflow: hidden;
 }
 
-/* Changes the sidebar scrollbar to black */
-nav::-webkit-scrollbar {
-  width: 10px;
-}
-
+/* Sidebar scrollbar */
+nav::-webkit-scrollbar { width: 10px; }
 nav::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1); /* Subtle dark track */
+  background: rgba(0, 0, 0, 0.1);
   border-radius: 5px;
 }
-
 nav::-webkit-scrollbar-thumb {
-  background: #000000; /* Solid black scrollbar handle */
+  background: #000000;
   border-radius: 5px;
 }
-
 nav::-webkit-scrollbar-thumb:hover {
-  background: #333333; /* Dark grey on hover */
+  background: #333333;
 }
 
-    .newsletter-tagline:hover, .upcoming-btn:hover { transform: scale(1.05); box-shadow:0 6px 14px rgba(0,0,0,0.15); }
+.newsletter-tagline:hover, .upcoming-btn:hover { transform: scale(1.05); box-shadow:0 6px 14px rgba(0,0,0,0.15); }
 
-    header { display:flex; flex-direction:column; align-items:center; margin-top:20px; }
-    .logo-wrap { position: relative; height: 120px; margin-bottom: 12px; }
-    .logo { position: absolute; top: 0; left: 50%; transform: translateX(-50%) scale(1); height: 120px; transition: transform 0.8s ease, opacity 0.8s ease; z-index: 1000; }
-    .logo-day { opacity: 1; transform: translateX(-50%) scale(1); }
-    .logo-night { opacity: 0; transform: translateX(-50%) scale(0.96); }
-    body.night .logo-day { opacity: 0; transform: translateX(-50%) scale(0.96); }
-    body.night .logo-night { opacity: 1; transform: translateX(-50%) scale(1); }
+header { display:flex; flex-direction:column; align-items:center; margin-top:20px; }
+.logo-wrap { position: relative; height: 120px; margin-bottom: 12px; }
+.logo { position: absolute; top: 0; left: 50%; transform: translateX(-50%) scale(1); height: 120px; transition: transform 0.8s ease, opacity 0.8s ease; z-index: 1000; }
+.logo-day { opacity: 1; transform: translateX(-50%) scale(1); }
+.logo-night { opacity: 0; transform: translateX(-50%) scale(0.96); }
+body.night .logo-day { opacity: 0; transform: translateX(-50%) scale(0.96); }
+body.night .logo-night { opacity: 1; transform: translateX(-50%) scale(1); }
 
-    .winter-update {
-      font-family: 'Shadows Into Light', cursive;
-      font-size: 2rem;
-      text-align: center; 
-      margin: 5px 0 20px;
-      background: linear-gradient(135deg,rgb(0, 255, 0),yellow, orange );
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-      letter-spacing: 1.5px;
-      animation: glow 2.5s ease-in-out infinite alternate;
-    }
+.winter-update {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 2rem;
+  text-align: center;
+  margin: 5px 0 20px;
+  background: linear-gradient(135deg,rgb(0, 255, 0),yellow, orange );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  letter-spacing: 1.5px;
+  animation: glow 2.5s ease-in-out infinite alternate;
+}
 
-   @keyframes glow { 
-  from { 
+@keyframes glow {
+  from {
     text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.7);
-  } 
-  to { 
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255,223,0,0.8); /* Golden Glow */
-  } 
+  }
+  to {
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255,223,0,0.8);
+  }
 }
 
 .mini-book {
@@ -288,21 +275,20 @@ nav::-webkit-scrollbar-thumb:hover {
   user-select: none;
 }
 
-    .gmail-btn { 
-  display: inline-flex; 
-  align-items: center; 
-  justify-content: center; /* Centers text horizontally */
-  background: white; 
-  border: 1px solid #b5b5b5; 
-  border-radius: 10px; 
-  padding: 10px 15px; 
-  margin: 5px; 
-  text-decoration: none; 
-  color: inherit; 
-  transition: transform 0.15s, box-shadow 0.15s; /* Restores the smooth animation */
+.gmail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid #b5b5b5;
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin: 5px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s, box-shadow 0.15s;
   color:black;
 }
-
 
 /* Favorite Star Styling */
 .fav-star {
@@ -322,75 +308,118 @@ nav::-webkit-scrollbar-thumb:hover {
 }
 
 .card.is-favorite {
-  border: 2px solid #ffd700; /* Golden border for favorites */
+  border: 2px solid #ffd700;
   box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
 }
 
-
-/* Restores the growing effect when you hover */
-.gmail-btn:hover { 
-  transform: scale(1.05); 
-  box-shadow: 0 6px 14px rgba(0,0,0,0.15); 
+.gmail-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
 }
 
-
-.endtext h2 { 
-  color: white; 
-  opacity: 1; 
-  text-shadow: 0 3px 6px rgba(0,0,0,0.4); 
-  font-size: 1.9rem; /* Exactly as requested */
+.endtext h2 {
+  color: white;
+  opacity: 1;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.4);
+  font-size: 1.9rem;
   text-align: center;
 }
 
+/* Cards */
+.cards-container { display:flex; flex-wrap:wrap; justify-content:center; gap:40px; margin-bottom:50px; }
+.card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border-radius:14px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.08);
+  cursor:pointer;
+  width: 350px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover { transform: translateY(-6px) scale(1.03); box-shadow:0 16px 30px rgba(0,0,0,0.15); }
+.card > a { display: block; text-decoration: none; color: inherit; }
+.img-container { line-height: 0; }
+.img-container img { display: block; width: 100%; height: auto; border-radius: 10px; }
 
-    /* Cards */
-    .cards-container { display:flex; flex-wrap:wrap; justify-content:center; gap:40px; margin-bottom:50px; }
-    .card {
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(10px);
-      border-radius:14px;
-      box-shadow:0 8px 18px rgba(0,0,0,0.08);
-      cursor:pointer;
-      width:350px;
-      transition: transform 0.25s, box-shadow 0.25s;
-      position: relative; /* Essential for ribbons */
-    }
-    .card:hover { transform: translateY(-6px) scale(1.03); box-shadow:0 16px 30px rgba(0,0,0,0.15); }
-    .img-container img { width:100%; border-radius:10px; }
+/* Featured (Space Me) card */
+.card.featured {
+  width: 540px;
+  border: 3px solid #ffd700;
+  background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,236,140,0.85));
+  animation: featuredGlow 2s ease-in-out infinite alternate;
+}
+.row-break {
+  flex-basis: 100%;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
 
-    .shadows-into-light-regular { font-family: 'Shadows Into Light', cursive; font-size:2rem; margin:0.5em 0; color:white; text-align:center; }
-    .section-title { margin:40px 0 20px; }
+.card.featured:hover { transform: translateY(-8px) scale(1.02); }
+.card.featured .img-container img { border-radius: 12px; }
 
-    .massive-update { 
-      font-family: 'Shadows Into Light', cursive; 
-      font-size: 1.5rem;
-      text-align: center; 
-      background: linear-gradient(135deg,#00cfff,#ff6fd8); 
-      -webkit-background-clip: text; 
-      letter-spacing: 1.5px; 
-      margin: 20px 0; 
-      line-height: 1.8rem;
-      color: white; 
-    }
-    .massive-update span { display:block; margin:8px 0; opacity:0; transform:translateY(20px); animation:fadeIn 0.8s forwards; }
-    @keyframes fadeIn { to{ opacity:1; transform:translateY(0); } }
+@keyframes featuredGlow {
+  from { box-shadow: 0 0 20px rgba(255,215,0,0.4); }
+  to   { box-shadow: 0 0 45px rgba(255,215,0,0.9), 0 0 80px rgba(0,200,255,0.5); }
+}
 
-    .nav-separator { border: none; height: 2px; background: rgba(255,255,255,0.4); margin: 15px 0; border-radius: 2px; }
+.featured-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  background: linear-gradient(90deg, #ffd700, #ff8c00);
+  color: #000;
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 1.4rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
 
-    /* Ribbons */
-    .ribbon { position: absolute; top: 10px; left: -8px; background: red; color: white; padding: 6px 12px; font-size: 13px; transform: rotate(-12deg); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
-    .ribbon-two { position: absolute; top: 10px; right: -8px; background: red; color: white; padding: 6px 12px; font-size: 13px; transform: rotate(12deg); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
-    .ribbon-three { position: absolute; bottom: 10px; right: -8px; background: red; color: white; padding: 6px 12px; font-size: 13px; transform: rotate(-12deg); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
-    .ribbon-four { position: absolute; bottom: 10px; left: -8px; background: red; color: white; padding: 6px 12px; font-size: 13px; transform: rotate(12deg); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+/* Game frame (sits on its own row under the Scratch cards) */
+.game-frame {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 10px 0 50px;
+}
+.game-frame iframe {
+  max-width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
 
-    @media (max-width: 600px) {
-      .winter-update { font-size: 1.2rem; }
-    }
+.shadows-into-light-regular { font-family: 'Shadows Into Light', cursive; font-size:2rem; margin:0.5em 0; color:white; text-align:center; }
+.section-title { margin:40px 0 20px; }
 
-    #session-countdown-container {
+.massive-update {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg,#00cfff,#ff6fd8);
+  -webkit-background-clip: text;
+  letter-spacing: 1.5px;
+  margin: 20px 0;
+  line-height: 1.8rem;
+  color: white;
+}
+.massive-update span { display:block; margin:8px 0; opacity:0; transform:translateY(20px); animation:fadeIn 0.8s forwards; }
+@keyframes fadeIn { to{ opacity:1; transform:translateY(0); } }
+
+.nav-separator { border: none; height: 2px; background: rgba(255,255,255,0.4); margin: 15px 0; border-radius: 2px; }
+
+@media (max-width: 600px) {
+  .winter-update { font-size: 1.2rem; }
+}
+
+#session-countdown-container {
   text-align: center;
   margin: 10px 0 30px 0;
-  font-family: 'Courier New', Courier, monospace; /* Digital/System look */
+  font-family: 'Courier New', Courier, monospace;
 }
 
 .timer-label {
@@ -404,9 +433,9 @@ nav::-webkit-scrollbar-thumb:hover {
 
 #session-timer-large {
   color: #ff0000;
-  font-size: 3.5rem; /* Big and bold */
+  font-size: 3.5rem;
   font-weight: 900;
-  text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000; /* Heavy red glow */
+  text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;
   letter-spacing: -2px;
   animation: pulse-red 1.5s infinite alternate;
 }
@@ -421,14 +450,11 @@ nav::-webkit-scrollbar-thumb:hover {
 <body>
   <div class="clouds-container"></div>
   <div class="stars"></div>
-  <body>
-  <div class="clouds-container"></div>
-  <div class="stars"></div>
   <div class="snow"></div>
 
   <nav id="mySidebar">
     <div id="resizer"></div>
-    
+
     <div class="upcoming-btn"><a href="#scratch" style="text-decoration:none;color:inherit;">🎮 Scratch Games</a></div>
     <div class="upcoming-btn"><a href="#websites" style="text-decoration:none;color:inherit;">🌐 Websites & Programs</a></div>
     <div class="upcoming-btn"><a href="#canva" style="text-decoration:none;color:inherit;">🎨 Canva Designs</a></div>
@@ -457,7 +483,7 @@ nav::-webkit-scrollbar-thumb:hover {
     <div class="newsletter-tagline">
       <a href="credits.html" target="_blank" style="text-decoration:none;color:inherit;">🎥 Credits 🎥  </a>
     </div>
-    
+
     <hr class="nav-separator">
     <div class="upcoming-btn" id="modeToggle">🌙 Night Mode</div>
     <hr class="nav-separator">
@@ -478,18 +504,23 @@ nav::-webkit-scrollbar-thumb:hover {
     </header>
 
     <div id="session-countdown-container">
-  <p class="timer-label">WINTER BREAK IN:</p>
-  <div id="session-timer-large">00d 00h 00m 00s</div>
-</div>
+      <p class="timer-label">WINTER BREAK IN:</p>
+      <div id="session-timer-large">00d 00h 00m 00s</div>
+    </div>
 
     <h3 id="scratch" class="shadows-into-light-regular section-title">Scratch Games</h3>
     <div class="cards-container" id="scratch-cards">
-      <div class="card" id="profile" data-url="https://scratch.mit.edu/users/DafiqGupta/"><div class="img-container"><img src="image (11).png"></div></div>
-      <div class="card" id="astro-dash" data-url="https://scratch.mit.edu/projects/1093400018"><div class="img-container"><img src="Untitled design (11).png"></div></div>
-      <div class="card"  id="chai-rush"data-url="https://scratch.mit.edu/projects/1179716907/"><div class="img-container"><img src="Untitled design (12).png"></div></div>
-       <div class="card" id="ping-pong"data-url="https://scratch.mit.edu/projects/1195814051/"><div class="img-container"><img src="ping.png"></div></div>
-        <div class="card" id="basketball" data-url="https://scratch.mit.edu/projects/1157891394/"><div class="img-container"><img src="basketball.png"></div></div>
-        <div class="card" id="rock" data-url="https://scratch.mit.edu/projects/1291959144/"><div class="img-container"><img src="rock.png"></div></div>
+      <div class="card featured" id="game-space-me" data-url="Space.html" onclick="alert('You do not have access to the game')">
+        <span class="featured-badge">⭐ Biggest Game ⭐</span>
+        <div class="img-container"><img src="cover.png"></div>
+      </div>
+            <div class="row-break"></div>
+      <div class="card" id="profile" data-url="https://scratch.mit.edu/users/DafiqGupta/"><a href="https://scratch.mit.edu/users/DafiqGupta/" target="_blank" rel="noopener"><div class="img-container"><img src="image (11).png"></div></a></div>
+      <div class="card" id="astro-dash" data-url="https://scratch.mit.edu/projects/1093400018"><a href="https://scratch.mit.edu/projects/1093400018" target="_blank" rel="noopener"><div class="img-container"><img src="Untitled design (11).png"></div></a></div>
+      <div class="card" id="chai-rush" data-url="https://scratch.mit.edu/projects/1179716907/"><a href="https://scratch.mit.edu/projects/1179716907/" target="_blank" rel="noopener"><div class="img-container"><img src="Untitled design (12).png"></div></a></div>
+      <div class="card" id="ping-pong" data-url="https://scratch.mit.edu/projects/1195814051/"><a href="https://scratch.mit.edu/projects/1195814051/" target="_blank" rel="noopener"><div class="img-container"><img src="ping.png"></div></a></div>
+      <div class="card" id="basketball" data-url="https://scratch.mit.edu/projects/1157891394/"><a href="https://scratch.mit.edu/projects/1157891394/" target="_blank" rel="noopener"><div class="img-container"><img src="basketball.png"></div></a></div>
+      <div class="card" id="rock" data-url="https://scratch.mit.edu/projects/1291959144/"><a href="https://scratch.mit.edu/projects/1291959144/" target="_blank" rel="noopener"><div class="img-container"><img src="rock.png"></div></a></div>
       <iframe src="https://scratch.mit.edu/projects/1093400018/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
       <iframe src="https://scratch.mit.edu/projects/1179716907/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
       <iframe src="https://scratch.mit.edu/projects/1195814051/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
@@ -497,54 +528,60 @@ nav::-webkit-scrollbar-thumb:hover {
       <iframe src="https://scratch.mit.edu/projects/1291959144/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
     </div>
 
+    <br> <br> <br> <br>
+    <div class="game-frame">
+      <iframe src="space\index.html" width="800" height="600" style="border: 1px solid rgba(0, 0, 0, 0.1);" allowfullscreen></iframe>
+    </div>
+
     <h3 id="websites" class="shadows-into-light-regular section-title">Websites & Programs</h3>
     <div class="cards-container" id="websites-cards">
-      <div class="card" id="techar" data-url="Techar.In.html"><div class="img-container"><img src="Untitled design (13).png"></div></div>
-      <div class="card" id="colab-1" data-url="https://colab.research.google.com/drive/1aP6yANh_7xdqbuN-1RhTDvVzdh9Wr-AP#scrollTo=jRU-rxU_lscu"><div class="img-container"><img src="Untitled design 16.png"></div></div>
-      <div class="card" id="colab-2" data-url="https://colab.research.google.com/drive/1ARRRh1fYpOPu2R9aMRU5YUEe7GkcXGcy"><div class="img-container"><img src="Untitled design 15.png"></div></div>
-      <div class="card ribbon-card" id="wrapup" data-url="/2025-Wrapup/Wrapup.html"><div class="img-container"><img src="wrapup.png"></div><div class="ribbon">JUST DROPPED</div><div class="ribbon-two"> EXCLUSIVE DROP! </div><div class="ribbon-three">JUST DROPPED</div><div class="ribbon-four">EXCLUSIVE DROP!</div></div>
-    <iframe src="Techar.In.html" allowtransparency="true" width="1200" height="800" frameborder="0" scrolling="no" allowfullscreen></iframe>
-    <script src="https://gist.github.com/Zappy-Developer/4b578b215cc3ced8935b256e9e8684f2.js"></script>
-    <script src="https://gist.github.com/Zappy-Developer/900f6122c72eace3c3a03611e1b184f1.js"></script>
-    <iframe src="/2025-Wrapup/Wrapup.html" allowtransparency="true" width="1200" height="800" frameborder="0" scrolling="no" allowfullscreen></iframe>
-</div>
- <h3 id="canva" class="shadows-into-light-regular section-title">Canva Designs</h3>
+      <div class="card" id="techar" data-url="Techar.In.html"><a href="Techar.In.html" target="_blank" rel="noopener"><div class="img-container"><img src="Untitled design (13).png"></div></a></div>
+      <div class="card" id="colab-1" data-url="https://colab.research.google.com/drive/1aP6yANh_7xdqbuN-1RhTDvVzdh9Wr-AP#scrollTo=jRU-rxU_lscu"><a href="https://colab.research.google.com/drive/1aP6yANh_7xdqbuN-1RhTDvVzdh9Wr-AP#scrollTo=jRU-rxU_lscu" target="_blank" rel="noopener"><div class="img-container"><img src="Untitled design 16.png"></div></a></div>
+      <div class="card" id="colab-2" data-url="https://colab.research.google.com/drive/1ARRRh1fYpOPu2R9aMRU5YUEe7GkcXGcy"><a href="https://colab.research.google.com/drive/1ARRRh1fYpOPu2R9aMRU5YUEe7GkcXGcy" target="_blank" rel="noopener"><div class="img-container"><img src="Untitled design 15.png"></div></a></div>
+      <div class="card" id="wrapup" data-url="/2025-Wrapup/Wrapup.html"><a href="/2025-Wrapup/Wrapup.html" target="_blank" rel="noopener"><div class="img-container"><img src="wrapup.png"></div></a></div>
+      <iframe src="Techar.In.html" allowtransparency="true" width="1200" height="800" frameborder="0" scrolling="no" allowfullscreen></iframe>
+      <script src="https://gist.github.com/Zappy-Developer/4b578b215cc3ced8935b256e9e8684f2.js"></script>
+      <script src="https://gist.github.com/Zappy-Developer/900f6122c72eace3c3a03611e1b184f1.js"></script>
+      <iframe src="/2025-Wrapup/Wrapup.html" allowtransparency="true" width="1200" height="800" frameborder="0" scrolling="no" allowfullscreen></iframe>
+    </div>
+
+    <h3 id="canva" class="shadows-into-light-regular section-title">Canva Designs</h3>
     <div class="cards-container" id="canva-cards">
-      <div class="card" id="video" data-url="https://www.canva.com/design/DAGz-4ZncWA/8BXrjDZB8y7ab-2_9Tf-Zw/edit"><div class="img-container"><img src="Untitled design (14).png"></div></div>
-      <div class="card" id="prototype"data-url="https://www.canva.com/design/DAG3OxHVP14/y4owNN8QzAWfiqiREADL8QQ/edit"><div class="img-container"><img src="21.png"></div></div>
-    <div style="position: relative; width: 80%; height: 0; padding-top: 56.2500%;
+      <div class="card" id="video" data-url="https://www.canva.com/design/DAGz-4ZncWA/8BXrjDZB8y7ab-2_9Tf-Zw/edit"><a href="https://www.canva.com/design/DAGz-4ZncWA/8BXrjDZB8y7ab-2_9Tf-Zw/edit" target="_blank" rel="noopener"><div class="img-container"><img src="Untitled design (14).png"></div></a></div>
+      <div class="card" id="prototype" data-url="https://www.canva.com/design/DAG3OxHVP14/y4owNN8QzAWfiqiREADL8QQ/edit"><a href="https://www.canva.com/design/DAG3OxHVP14/y4owNN8QzAWfiqiREADL8QQ/edit" target="_blank" rel="noopener"><div class="img-container"><img src="21.png"></div></a></div>
+      <div style="position: relative; width: 80%; height: 0; padding-top: 56.2500%;
  padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
  border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
-    src="https://www.canva.com/design/DAGz-4ZncWA/lR_lvTRioGs3eOgzgogNYQ/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
-</div> 
-<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+        <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+          src="https://www.canva.com/design/DAGz-4ZncWA/lR_lvTRioGs3eOgzgogNYQ/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+        </iframe>
+      </div>
+      <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
  padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
  border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
-    src="https://www.canva.com/design/DAG3OxHVP14/u4iOlgYRRwcdcKRfoK5TMg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
-</div>
-<a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAG3OxHVP14&#x2F;u4iOlgYRRwcdcKRfoK5TMg&#x2F;view?utm_content=DAG3OxHVP14&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener"></a>
-</div>
-<a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGz-4ZncWA&#x2F;lR_lvTRioGs3eOgzgogNYQ&#x2F;watch?utm_content=DAGz-4ZncWA&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener"></a>
+        <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+          src="https://www.canva.com/design/DAG3OxHVP14/u4iOlgYRRwcdcKRfoK5TMg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+        </iframe>
+      </div>
+    </div>
 
     <h3 id="apps" class="shadows-into-light-regular section-title">Applications</h3> <br>
     <div class="cards-container" id="apps-cards">
-      <div class="card" id="figma" data-url="https://www.figma.com/design/6pXugZjver83gE0KL1IcNw/Onboarding--Login---Register---App-Ui--Community---Copy-"><div class="img-container"><img src="Untitled design 17.png"></div></div>
-      <div class="card" id="app-inventor" data-url="https://ai2.appinventor.mit.edu/#5987607131521024"><div class="img-container"><img src="Untitled design 20.png"></div></div>
+      <div class="card" id="figma" data-url="https://www.figma.com/design/6pXugZjver83gE0KL1IcNw/Onboarding--Login---Register---App-Ui--Community---Copy-"><a href="https://www.figma.com/design/6pXugZjver83gE0KL1IcNw/Onboarding--Login---Register---App-Ui--Community---Copy-" target="_blank" rel="noopener"><div class="img-container"><img src="Untitled design 17.png"></div></a></div>
+      <div class="card" id="app-inventor" data-url="https://ai2.appinventor.mit.edu/#5987607131521024"><a href="https://ai2.appinventor.mit.edu/#5987607131521024" target="_blank" rel="noopener"><div class="img-container"><img src="Untitled design 20.png"></div></a></div>
       <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/proto/6pXugZjver83gE0KL1IcNw/Onboarding--Login---Register---App-Ui--Community---Copy-?node-id=2863-1431&p=f&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2863%3A1431&embed-host=share" allowfullscreen></iframe>
-       <a class="gmail-btn" href="https://drive.google.com/file/d/19G_HYQfUYDTfuf0dv5fv_2b0YOOX9ISo/view?usp=drive_link" target="_blank">Download the Second Application by Clicking on This Button!</a>
+      <button class="gmail-btn" style="cursor:pointer; font: inherit;" onclick="alert('You don\'t have access to this application.')">Download the Second Application by Clicking on This Button!</button>
     </div>
 
- <h3 id="machines" class="shadows-into-light-regular section-title"> Teachable Machines</h3> <br>
-  <div class="cards-container" id="machine-cards">
-      <div class="card" id="thumbs-up" data-url="https://teachablemachine.withgoogle.com/models/nPbmge75M/"><div class="img-container"><img src="thumbs.png"></div></div>
-      <div class="card" id="yes-person" data-url="https://teachablemachine.withgoogle.com/models/5UHeWemYP/"><div class="img-container"><img src="yes.png"></div></div></div>
-      <div class="cards-container" id="machine-cards">
-    <img src="thums-machine.png" height="500px" width="250px">
-    <img src="person.png" height="500px" width="250px"></div>
+    <h3 id="machines" class="shadows-into-light-regular section-title"> Teachable Machines</h3> <br>
+    <div class="cards-container" id="machine-cards">
+      <div class="card" id="thumbs-up" data-url="https://teachablemachine.withgoogle.com/models/nPbmge75M/"><a href="https://teachablemachine.withgoogle.com/models/nPbmge75M/" target="_blank" rel="noopener"><div class="img-container"><img src="thumbs.png"></div></a></div>
+      <div class="card" id="yes-person" data-url="https://teachablemachine.withgoogle.com/models/5UHeWemYP/"><a href="https://teachablemachine.withgoogle.com/models/5UHeWemYP/" target="_blank" rel="noopener"><div class="img-container"><img src="yes.png"></div></a></div>
+    </div>
+    <div class="cards-container">
+      <img src="thums-machine.png" height="500px" width="250px">
+      <img src="person.png" height="500px" width="250px">
+    </div>
 
     <div class="endtext shadows-into-light-regular">
       <h2 style="color:white; text-shadow: 0 3px 6px rgba(0,0,0,0.4);">Hi! I'm Dafiq. This is where I make stuff on the web. <br> Many of my projects are not uploaded here because they are lost <br> Obligatory Links- <br> E-Mail: codinghallpfficial.2014@gmail.com</h2>
@@ -583,41 +620,75 @@ nav::-webkit-scrollbar-thumb:hover {
 
   <script>
 
+    // Book Blast (click the countdown timer)
+    function createBookBlast(count) {
+      const timer = document.getElementById("session-timer-large");
+      const rect = timer.getBoundingClientRect();
+      const startX = rect.left + rect.width / 2;
+      const startY = rect.top + rect.height / 2;
 
-    
+      const books = ['📚', '📖', '📝', '📒', '🎓'];
 
-// Attach the listener to the countdown timer
-document.getElementById("session-timer-large").style.cursor = "pointer";
-document.getElementById("session-timer-large").addEventListener("click", () => {
-  createBookBlast(20);
-});
+      for (let i = 0; i < count; i++) {
+        const book = document.createElement('span');
+        book.className = 'mini-book';
+        book.innerHTML = books[Math.floor(Math.random() * books.length)];
+        book.style.left = startX + 'px';
+        book.style.top = startY + 'px';
+        document.body.appendChild(book);
+
+        const vx = (Math.random() - 0.5) * 15;
+        const vy = (Math.random() - 0.8) * 15;
+        let x = startX, y = startY, op = 1, rot = 0;
+
+        const animate = () => {
+          x += vx;
+          y += vy;
+          op -= 0.015;
+          rot += vx * 2;
+          book.style.transform = `translate(${x - startX}px, ${y - startY + (1 - op) * 100}px) rotate(${rot}deg)`;
+          book.style.opacity = op;
+          if (op <= 0) {
+            book.remove();
+          } else {
+            requestAnimationFrame(animate);
+          }
+        };
+        animate();
+      }
+    }
+
+    // Countdown timer
+    document.getElementById("session-timer-large").style.cursor = "pointer";
+    document.getElementById("session-timer-large").addEventListener("click", () => {
+      createBookBlast(20);
+    });
 
     function updateMainTimer() {
-  const target = new Date("January 1, 2027 00:00:00").getTime();
-  const now = new Date().getTime();
-  const diff = target - now;
+      const target = new Date("January 1, 2027 00:00:00").getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
 
-  if (diff <= 0) {
-    document.getElementById("session-timer-large").innerText = "PROMOTED! 🎓";
-    return;
-  }
+      if (diff <= 0) {
+        document.getElementById("session-timer-large").innerText = "PROMOTED! 🎓";
+        return;
+      }
 
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-  const secs = Math.floor((diff % (1000 * 60)) / 1000);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
 
-  // Adding leading zeros for that digital clock feel (09d 04h...)
-  const d = days.toString().padStart(2, '0');
-  const h = hours.toString().padStart(2, '0');
-  const m = mins.toString().padStart(2, '0');
-  const s = secs.toString().padStart(2, '0');
+      const d = days.toString().padStart(2, '0');
+      const h = hours.toString().padStart(2, '0');
+      const m = mins.toString().padStart(2, '0');
+      const s = secs.toString().padStart(2, '0');
 
-  document.getElementById("session-timer-large").innerText = `${d}d ${h}h ${m}m ${s}s`;
-}
+      document.getElementById("session-timer-large").innerText = `${d}d ${h}h ${m}m ${s}s`;
+    }
 
-setInterval(updateMainTimer, 1000);
-updateMainTimer();
+    setInterval(updateMainTimer, 1000);
+    updateMainTimer();
 
     // Resizer Logic
     const sidebar = document.getElementById("mySidebar");
@@ -644,25 +715,25 @@ updateMainTimer();
 
     // Cursor Trail
     const trails = [];
-    for(let i=0;i<16;i++){
+    for (let i = 0; i < 16; i++) {
       const t = document.createElement("div");
-      t.className="trail";
+      t.className = "trail";
       document.body.appendChild(t);
-      trails.push({el:t,x:0,y:0});
+      trails.push({ el: t, x: 0, y: 0 });
     }
-    let mx=0,my=0;
-    window.addEventListener("mousemove", e=>{ mx=e.clientX; my=e.clientY; });
-    function animate(){ 
-      let x=mx, y=my; 
-      trails.forEach(t=>{ 
-        t.x += (x-t.x)*0.35; 
-        t.y += (y-t.y)*0.35; 
-        t.el.style.transform = `translate(${t.x}px,${t.y}px)`; 
-        x=t.x; y=t.y; 
-      }); 
-      requestAnimationFrame(animate); 
+    let mx = 0, my = 0;
+    window.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+    function animateTrail() {
+      let x = mx, y = my;
+      trails.forEach(t => {
+        t.x += (x - t.x) * 0.35;
+        t.y += (y - t.y) * 0.35;
+        t.el.style.transform = `translate(${t.x}px,${t.y}px)`;
+        x = t.x; y = t.y;
+      });
+      requestAnimationFrame(animateTrail);
     }
-    animate();
+    animateTrail();
 
     // Music Player
     const music = document.getElementById("bgMusic");
@@ -671,223 +742,182 @@ updateMainTimer();
     const musicCountEl = document.getElementById("music-count");
     let musicPlays = 0;
 
-    volume.addEventListener("input",()=>{ music.volume = volume.value; });
+    volume.addEventListener("input", () => { music.volume = volume.value; });
 
-    playBtn.addEventListener("click", ()=>{
-      if(music.paused){
+    playBtn.addEventListener("click", () => {
+      if (music.paused) {
         music.play();
-        playBtn.textContent="⏸";
+        playBtn.textContent = "⏸";
         musicPlays++;
         musicCountEl.textContent = musicPlays;
       } else {
         music.pause();
-        playBtn.textContent="▶";
+        playBtn.textContent = "▶";
       }
     });
 
     // Clouds
-    const cloudCount=25;
-    const cloudsContainer=document.querySelector(".clouds-container");
-    for(let i=0;i<cloudCount;i++){
-      const cloud=document.createElement("div");
-      cloud.className="cloud";
-      const scale=0.6+Math.random();
-      cloud.style.width=200*scale+"px";
-      cloud.style.height=100*scale+"px";
-      cloud.dataset.x=Math.random()*window.innerWidth;
-      cloud.dataset.y=Math.random()*window.innerHeight*0.6;
-      cloud.dataset.speed=0.15+Math.random()*0.25;
-      cloud.style.transform=`translate(${cloud.dataset.x}px,${cloud.dataset.y}px)`;
+    const cloudCount = 25;
+    const cloudsContainer = document.querySelector(".clouds-container");
+    for (let i = 0; i < cloudCount; i++) {
+      const cloud = document.createElement("div");
+      cloud.className = "cloud";
+      const scale = 0.6 + Math.random();
+      cloud.style.width = 200 * scale + "px";
+      cloud.style.height = 100 * scale + "px";
+      cloud.dataset.x = Math.random() * window.innerWidth;
+      cloud.dataset.y = Math.random() * window.innerHeight * 0.6;
+      cloud.dataset.speed = 0.15 + Math.random() * 0.25;
+      cloud.style.transform = `translate(${cloud.dataset.x}px,${cloud.dataset.y}px)`;
       cloudsContainer.appendChild(cloud);
     }
-    function animateClouds(){
-      document.querySelectorAll(".cloud").forEach(cloud=>{
-        let x=parseFloat(cloud.dataset.x),y=parseFloat(cloud.dataset.y);
-        x+=parseFloat(cloud.dataset.speed);
-        if(x>window.innerWidth+200) x=-200;
-        cloud.dataset.x=x;
-        cloud.style.transform=`translate(${x}px,${y}px)`;
+    function animateClouds() {
+      document.querySelectorAll(".cloud").forEach(cloud => {
+        let x = parseFloat(cloud.dataset.x), y = parseFloat(cloud.dataset.y);
+        x += parseFloat(cloud.dataset.speed);
+        if (x > window.innerWidth + 200) x = -200;
+        cloud.dataset.x = x;
+        cloud.style.transform = `translate(${x}px,${y}px)`;
       });
       requestAnimationFrame(animateClouds);
     }
     animateClouds();
 
-    // Night Mode
-    const toggle=document.getElementById("modeToggle");
-    const body=document.body;
-    toggle.addEventListener("click", ()=>{
-      body.classList.toggle("night");
-      toggle.textContent = body.classList.contains("night") ? "☀️ Day Mode" : "🌙 Night Mode";
-    });
+    // Night Mode (button + saved memory)
+    const toggle = document.getElementById("modeToggle");
+    const body = document.body;
 
-    
-
-// 2. Click Burst (When you click the logo)
-function createMiniSnow(count) {
-  const logo = document.querySelector('.logo-wrap');
-  const rect = logo.getBoundingClientRect();
-  const startX = rect.left + rect.width / 2;
-  const startY = rect.top + rect.height / 2;
-
-  for(let i=0; i<count; i++){
-    const snowflake = document.createElement('div');
-    snowflake.className = 'mini-snow';
-    snowflake.style.left = startX + 'px';
-    snowflake.style.top = startY + 'px';
-    document.body.appendChild(snowflake);
-
-    const vx = (Math.random() - 0.5) * 12;
-    const vy = (Math.random() - 0.5) * 12;
-    let x = startX, y = startY, op = 1;
-
-    const burst = () => {
-      x += vx; y += vy + 2;
-      op -= 0.02;
-      snowflake.style.transform = `translate(${x - startX}px, ${y - startY}px)`;
-      snowflake.style.opacity = op;
-      if (op <= 0) snowflake.remove();
-      else requestAnimationFrame(burst);
-    };
-    burst();
-  }
-}
-
-// Attach click to logos
-document.querySelectorAll('.logo').forEach(logo => {
-  logo.addEventListener('click', () => createMiniSnow(25));
-});
-// This starts the loop that creates a new falling item every 300 milliseconds
-setInterval(createFallingFlower, 200);
-
-
-// Favourites
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Load favorites from LocalStorage
-  let favs = JSON.parse(localStorage.getItem("dafiqFavs")) || [];
-
-  // 2. Loop through every card to set up stars
-  document.querySelectorAll(".card").forEach(card => {
-    const cardId = card.id;
-    if (!cardId) return; // Skip if you forgot to add an ID
-
-    // Create the Star element
-    const star = document.createElement("div");
-    star.className = "fav-star";
-    
-    // Check if this ID was already favorited before
-    if (favs.includes(cardId)) {
-      card.classList.add("is-favorite");
-      star.innerHTML = "★";
-    } else {
-      star.innerHTML = "☆";
+    if (localStorage.getItem("theme") === "night") {
+      body.classList.add("night");
+      toggle.textContent = "☀️ Day Mode";
     }
 
-    card.appendChild(star);
-
-    // 3. Click Logic for the Star
-    star.addEventListener("click", (e) => {
-      e.stopPropagation(); // Prevents the website/game from opening
-      
-      if (favs.includes(cardId)) {
-        // Remove from Favs
-        favs = favs.filter(id => id !== cardId);
-        star.innerHTML = "☆";
-        card.classList.remove("is-favorite");
-      } else {
-        // Add to Favs
-        favs.push(cardId);
-        star.innerHTML = "★";
-        card.classList.add("is-favorite");
-      }
-      
-      // Save to Browser Memory
-      localStorage.setItem("dafiqFavs", JSON.stringify(favs));
+    toggle.addEventListener("click", () => {
+      body.classList.toggle("night");
+      const isNight = body.classList.contains("night");
+      toggle.textContent = isNight ? "☀️ Day Mode" : "🌙 Night Mode";
+      localStorage.setItem("theme", isNight ? "night" : "day");
     });
-  });
-});
 
-// "Go to Favorites" Button Logic
-let currentFavIndex = 0; // Keeps track of which favorite we are looking at
+    // Click Burst (when you click the logo)
+    function createMiniSnow(count) {
+      const logo = document.querySelector('.logo-wrap');
+      const rect = logo.getBoundingClientRect();
+      const startX = rect.left + rect.width / 2;
+      const startY = rect.top + rect.height / 2;
 
-document.getElementById("navToFavs").addEventListener("click", () => {
-    // 1. Find all cards that have the "is-favorite" class
-    const favCards = document.querySelectorAll(".card.is-favorite");
+      for (let i = 0; i < count; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'mini-snow';
+        snowflake.style.left = startX + 'px';
+        snowflake.style.top = startY + 'px';
+        document.body.appendChild(snowflake);
 
-    if (favCards.length === 0) {
+        const vx = (Math.random() - 0.5) * 12;
+        const vy = (Math.random() - 0.5) * 12;
+        let x = startX, y = startY, op = 1;
+
+        const burst = () => {
+          x += vx; y += vy + 2;
+          op -= 0.02;
+          snowflake.style.transform = `translate(${x - startX}px, ${y - startY}px)`;
+          snowflake.style.opacity = op;
+          if (op <= 0) snowflake.remove();
+          else requestAnimationFrame(burst);
+        };
+        burst();
+      }
+    }
+
+    document.querySelectorAll('.logo').forEach(logo => {
+      logo.addEventListener('click', () => createMiniSnow(25));
+    });
+
+    // Favourites
+    document.addEventListener("DOMContentLoaded", () => {
+      let favs = JSON.parse(localStorage.getItem("dafiqFavs")) || [];
+
+      document.querySelectorAll(".card").forEach(card => {
+        const cardId = card.id;
+        if (!cardId) return;
+
+        const star = document.createElement("div");
+        star.className = "fav-star";
+
+        if (favs.includes(cardId)) {
+          card.classList.add("is-favorite");
+          star.innerHTML = "★";
+        } else {
+          star.innerHTML = "☆";
+        }
+
+        card.appendChild(star);
+
+        star.addEventListener("click", (e) => {
+          e.stopPropagation();
+
+          if (favs.includes(cardId)) {
+            favs = favs.filter(id => id !== cardId);
+            star.innerHTML = "☆";
+            card.classList.remove("is-favorite");
+          } else {
+            favs.push(cardId);
+            star.innerHTML = "★";
+            card.classList.add("is-favorite");
+          }
+
+          localStorage.setItem("dafiqFavs", JSON.stringify(favs));
+        });
+      });
+    });
+
+    // "Go to Favorites" button
+    let currentFavIndex = 0;
+
+    document.getElementById("navToFavs").addEventListener("click", () => {
+      const favCards = document.querySelectorAll(".card.is-favorite");
+
+      if (favCards.length === 0) {
         alert("You haven't added any favorites yet! Click the stars on the cards first. ✨");
         return;
-    }
+      }
 
-    // 2. If we reached the end of the list, go back to the first one
-    if (currentFavIndex >= favCards.length) {
+      if (currentFavIndex >= favCards.length) {
         currentFavIndex = 0;
-    }
+      }
 
-    // 3. Get the next favorite card
-    const targetCard = favCards[currentFavIndex];
+      const targetCard = favCards[currentFavIndex];
 
-    // 4. Scroll smoothly to that card
-    targetCard.scrollIntoView({
+      targetCard.scrollIntoView({
         behavior: "smooth",
-        block: "center" // Puts the card in the middle of the screen
-    });
+        block: "center"
+      });
 
-    // 5. Add a quick "Flash" effect so the user knows which one they landed on
-    targetCard.style.outline = "5px solid #ffcc00";
-    setTimeout(() => {
+      targetCard.style.outline = "5px solid #ffcc00";
+      setTimeout(() => {
         targetCard.style.outline = "none";
-    }, 1000);
+      }, 1000);
 
-    // 6. Move the index to the next favorite for the next click
-    currentFavIndex++;
-});
-
-// Back to Top Button
-const topBtn = document.getElementById("backToTop");
-
-// Handle the scrolling logic
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 300) {
-    topBtn.classList.add("show"); // Fades in smoothly
-  } else {
-    topBtn.classList.remove("show"); // Fades out smoothly
-  }
-});
-
-// Handle the click logic
-topBtn.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
-
-//Night Mode Memory
-
-document.addEventListener("DOMContentLoaded", () => {
-    const body = document.body;
-    const toggleBtn = document.getElementById("nightModeToggle"); // Ensure this matches your button ID
-
-    // 1. Check LocalStorage when the page loads
-    const savedTheme = localStorage.getItem("theme");
-
-    if (savedTheme === "night") {
-        body.classList.add("night");
-        // If you have a moon/sun icon change, add that code here
-    }
-
-    // 2. The Toggle Click Event
-    toggleBtn.addEventListener("click", () => {
-        body.classList.toggle("night");
-
-        // 3. Save the choice
-        if (body.classList.contains("night")) {
-            localStorage.setItem("theme", "night");
-        } else {
-            localStorage.setItem("theme", "day");
-        }
+      currentFavIndex++;
     });
-});
+
+    // Back to Top Button
+    const topBtn = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        topBtn.classList.add("show");
+      } else {
+        topBtn.classList.remove("show");
+      }
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
 
   </script>
 </body>
